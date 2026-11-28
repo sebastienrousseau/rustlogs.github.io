@@ -5,24 +5,25 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 -->
 
 <p align="center">
-  <img src="static/logo.svg" alt="rlg logo" width="128" />
+  <img src="https://raw.githubusercontent.com/sebastienrousseau/rustlogs.github.io/main/static/logo.svg" alt="rlg logo" width="128" />
 </p>
 
 <h1 align="center">rustlogs.com</h1>
 
 <p align="center">
-  The website for rlg (RustLogs), a structured logging library for Rust, built with Static Site Generator and the Prism theme.
+  The website for rlg (RustLogs), a structured logging library for Rust, released in lockstep with it and built with Static Site Generator and the Prism theme.
 </p>
 
 <p align="center">
   <a href="https://github.com/sebastienrousseau/rustlogs.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/rustlogs.github.io/pages.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://rustlogs.com/"><img src="https://img.shields.io/website?url=https%3A%2F%2Frustlogs.com&style=for-the-badge&labelColor=555555&label=rustlogs.com" alt="Website" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/rustlogs.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/rustlogs.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.0.22-e6602e.svg?style=for-the-badge" alt="Version 0.0.22" height="28" /></a>
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="static/images/screenshot.png" alt="The rustlogs.com home page: the rlg masthead, the headline Structured logging for Rust that keeps formatting off your thread, and cards for the 65,536-slot ring buffer, the rlg CLI converting errors to ECS and a redacted card number" width="100%" />
+  <img src="https://raw.githubusercontent.com/sebastienrousseau/rustlogs.github.io/main/static/images/screenshot.png" alt="The rustlogs.com home page: the rlg masthead, the headline Structured logging for Rust that keeps formatting off your thread, and cards for the 65,536-slot ring buffer, the rlg CLI converting errors to ECS and a redacted card number" width="100%" />
 </p>
 
 ---
@@ -31,30 +32,30 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 
 **Getting started**
 
-- [Install](#install) — what to install to build the site
-- [Requirements](#requirements) — ssg, Python, Chrome for the screenshot
-- [Quick Start](#quick-start) — build, check and preview locally
+- [Install](#install): what to install to build the site
+- [Requirements](#requirements): ssg, Python, Chrome for the screenshot
+- [Quick Start](#quick-start): build, check and preview locally
 
 **The rustlogs.com ecosystem**
 
-- [The rustlogs.com ecosystem](#the-rustlogscom-ecosystem) — the site, the library it describes, the theme and the generator
+- [The rustlogs.com ecosystem](#the-rustlogscom-ecosystem): the site, the ten rlg crates it describes, the theme and the generator
 
 **Library reference**
 
-- [Capabilities at a glance](#capabilities-at-a-glance) — what the build produces and checks
-- [Ecosystem comparison](#ecosystem-comparison) — not applicable to a website
-- [Benchmarks](#benchmarks) — not applicable to a website
-- [Features](#features) — pages and structure
-- [Configuration](#configuration) — `ssg.toml` and the content schema
-- [Examples](#examples) — not applicable to a website
+- [Capabilities at a glance](#capabilities-at-a-glance): what the build produces and checks
+- [Ecosystem comparison](#ecosystem-comparison): not applicable to a website
+- [Benchmarks](#benchmarks): not applicable to a website
+- [Features](#features): pages and structure
+- [Configuration](#configuration): `ssg.toml` and the content schema
+- [Examples](#examples): not applicable to a website
 
 **Operational**
 
-- [When not to use rustlogs.com](#when-not-to-use-rustlogscom) — where the reference lives instead
-- [Development](#development) — make targets and CI
-- [Security](#security) — CSP, SRI and supply chain
-- [Documentation](#documentation) — where each part is described
-- [Stability guarantees](#stability-guarantees) — URLs and build output
+- [When not to use rustlogs.com](#when-not-to-use-rustlogscom): where the reference lives instead
+- [Development](#development): make targets and CI; see [`DEVELOPMENT.md`](DEVELOPMENT.md)
+- [Security](#security): CSP, SRI and supply chain
+- [Documentation](#documentation): where each part is described
+- [Stability guarantees](#stability-guarantees): URLs and build output
 - [License](#license)
 
 ---
@@ -101,11 +102,24 @@ make serve   # build, then serve on http://127.0.0.1:8000
 rustlogs.com describes [rlg](https://github.com/sebastienrousseau/rlg),
 a structured logging library for Rust, and is generated by
 [Static Site Generator](https://github.com/sebastienrousseau/static-site-generator).
+Since 0.0.22 the site is a member of the rlg family: it shares the
+crates' version and is released with them. The rlg repository (source,
+README, CHANGELOG, SECURITY.md, CONTRIBUTING.md and docs) is the source
+of every fact here.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| rustlogs.github.io | This repository: content, layouts and build scripts | Changing the website |
-| rlg | The library the site documents; its source, README, CHANGELOG, SECURITY.md, CONTRIBUTING.md and docs are the source of every fact here | Using rlg |
+| [rustlogs.github.io](https://github.com/sebastienrousseau/rustlogs.github.io) | This repository: content, layouts and build scripts for rustlogs.com | Changing the website |
+| [rlg](https://crates.io/crates/rlg) | The engine: ring buffer, background thread, 14 formats, native sinks | Logging from Rust |
+| [rlg-cli](https://crates.io/crates/rlg-cli) | The `rlg` binary: filter and convert log files | Working with logs in a shell |
+| [rlg-report](https://crates.io/crates/rlg-report) | The `rlg-report` binary and library: log summaries | Counting levels, messages and latency |
+| [rlg-mcp](https://crates.io/crates/rlg-mcp) | An MCP server over log files | Giving AI agents read access to logs |
+| [rlg-otlp](https://crates.io/crates/rlg-otlp) | OTLP/HTTP export of records and spans to an OpenTelemetry Collector | Sending logs and traces to a backend |
+| [rlg-redact](https://crates.io/crates/rlg-redact) | Redaction of secrets and personal data | Scrubbing records before they are written |
+| [rlg-tower](https://crates.io/crates/rlg-tower) | Access logs for `tower` services | axum and hyper request logs |
+| [rlg-test](https://crates.io/crates/rlg-test) | Capturing and asserting on records in tests | Testing log output |
+| [rlg-wasm](https://crates.io/crates/rlg-wasm) | WebAssembly bindings | Logging from browsers and edge runtimes |
+| [rlg-ebpf](https://crates.io/crates/rlg-ebpf) | Process enrichment; the eBPF enricher is a scaffold | Adding host context to records |
 | Prism theme | The design, from ssg-themes.github.io (MIT, see `LICENSES/`), recoloured from the rlg logo | Restyling the site |
 | Static Site Generator | Builds and audits the site | Building locally and in CI |
 
@@ -187,7 +201,9 @@ make clean       # remove build output
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull request.
 `.github/workflows/pages.yml` runs it on `main` and deploys `docs/` to
-GitHub Pages.
+GitHub Pages. [`DEVELOPMENT.md`](DEVELOPMENT.md) describes each check, the
+layout and the release model; [`CONTRIBUTING.md`](CONTRIBUTING.md) and
+[`AGENTS.md`](AGENTS.md) give the rules for a change.
 
 ---
 
@@ -205,12 +221,15 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
+- **User manual**: <https://doc.rustlogs.com/manual/>
+- **API reference**: <https://docs.rs/rlg>
+- **Developer docs**: [`DEVELOPMENT.md`](DEVELOPMENT.md)
+- **The rlg family**: [the ecosystem table above](#the-rustlogscom-ecosystem)
+  and [rlg](https://github.com/sebastienrousseau/rlg), whose ten crates and
+  this site share one version
 - The website: <https://rustlogs.com/>
-- rlg: <https://github.com/sebastienrousseau/rlg>
-- The user manual: <https://doc.rustlogs.com/manual/>
-- The API reference: <https://docs.rs/rlg>
 - Static Site Generator: <https://github.com/sebastienrousseau/static-site-generator>
-- Third-party licences: [`LICENSES/`](LICENSES/)
+- Third-party licences: [`LICENSES/`](LICENSES/) and [`REUSE.toml`](REUSE.toml)
 
 ---
 
@@ -221,6 +240,11 @@ Page URLs that still have content are kept: `/contact/`, `/faqs/`,
 `/thanks/` and `/tags/` belonged to its old design and are gone, and
 `/made-with-shokunin/` became `/made-with-ssg/`. The sitemap is dated by the
 last commit, and CI pins the ssg release it builds with.
+
+The site follows rlg's version, `0.0.x` in lockstep: `VERSION` names the
+rlg release the pages describe, and each release is a signed tag. A
+change in what the pages say about rlg is recorded in
+[`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
