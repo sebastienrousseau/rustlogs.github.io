@@ -92,7 +92,7 @@ For release 0.0.15 and later, each bill of materials has a Sigstore bundle
 beside it. With cosign 3 or later:
 
 ```bash
-TAG=v0.0.22
+TAG=v0.0.23
 BASE="https://github.com/sebastienrousseau/rlg/releases/download/${TAG}"
 for f in sbom.spdx.json sbom.cyclonedx.json; do
   curl -sLO "${BASE}/${f}"
@@ -120,7 +120,7 @@ provenance and an SBOM and signed keyless with cosign. Verify it before you
 run it:
 
 ```bash
-cosign verify ghcr.io/sebastienrousseau/rlg-mcp:0.0.22 \
+cosign verify ghcr.io/sebastienrousseau/rlg-mcp:0.0.23 \
   --certificate-identity-regexp '^https://github.com/sebastienrousseau/rlg/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```

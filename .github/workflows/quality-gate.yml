@@ -38,3 +38,27 @@ jobs:
       # JSON-LD, CSP/SRI, links, metadata, feeds, images...).
       - name: Build and audit
         run: make build
+
+  # Markdown lint, spelling and REUSE licensing data. Tool versions are
+  # pinned exactly; see AGENTS.md, Dependencies.
+  docs-lint:
+    name: Markdown, spelling and REUSE
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Config: .markdownlint-cli2.jsonc (v25.1.0 bundles markdownlint-cli2 0.24.2).
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: "**/*.md"
+
+      # Config: .codespellrc.
+      - name: Spelling
+        run: pipx run --spec codespell==2.4.3 codespell
+
+      - name: REUSE licensing data
+        run: pipx run --spec reuse==6.3.0 reuse lint

@@ -18,7 +18,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
   <a href="https://github.com/sebastienrousseau/rustlogs.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/rustlogs.github.io/pages.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://rustlogs.com/"><img src="https://img.shields.io/website?url=https%3A%2F%2Frustlogs.com&style=for-the-badge&labelColor=555555&label=rustlogs.com" alt="Website" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/rustlogs.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/rustlogs.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.0.22-e6602e.svg?style=for-the-badge" alt="Version 0.0.22" height="28" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.0.23-e6602e.svg?style=for-the-badge" alt="Version 0.0.23" height="28" /></a>
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
 </p>
 
@@ -38,7 +38,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 
 **The rustlogs.com ecosystem**
 
-- [The rustlogs.com ecosystem](#the-rustlogscom-ecosystem): the site, the ten rlg crates it describes, the theme and the generator
+- [The rustlogs.com ecosystem](#the-rustlogscom-ecosystem): the site, the eleven rlg crates it describes, the theme and the generator
 
 **Library reference**
 
@@ -111,6 +111,7 @@ of every fact here.
 | :--- | :--- | :--- |
 | [rustlogs.github.io](https://github.com/sebastienrousseau/rustlogs.github.io) | This repository: content, layouts and build scripts for rustlogs.com | Changing the website |
 | [rlg](https://crates.io/crates/rlg) | The engine: ring buffer, background thread, 14 formats, native sinks | Logging from Rust |
+| [rlg-core](https://crates.io/crates/rlg-core) | Since 0.0.23: `LogLevel`, a borrowed `Record` and the 14 formats over `core::fmt::Write`, for `no_std` + `alloc` targets; rlg re-exports the levels | Levels and formats without `std` |
 | [rlg-cli](https://crates.io/crates/rlg-cli) | The `rlg` binary: filter and convert log files | Working with logs in a shell |
 | [rlg-report](https://crates.io/crates/rlg-report) | The `rlg-report` binary and library: log summaries | Counting levels, messages and latency |
 | [rlg-mcp](https://crates.io/crates/rlg-mcp) | An MCP server over log files | Giving AI agents read access to logs |
@@ -120,7 +121,7 @@ of every fact here.
 | [rlg-test](https://crates.io/crates/rlg-test) | Capturing and asserting on records in tests | Testing log output |
 | [rlg-wasm](https://crates.io/crates/rlg-wasm) | WebAssembly bindings | Logging from browsers and edge runtimes |
 | [rlg-ebpf](https://crates.io/crates/rlg-ebpf) | Process enrichment; the eBPF enricher is a scaffold | Adding host context to records |
-| Prism theme | The design, from ssg-themes.github.io (MIT, see `LICENSES/`), recoloured from the rlg logo | Restyling the site |
+| Prism theme | The design, from ssg-themes.github.io (MIT, see [`THIRD-PARTY.md`](THIRD-PARTY.md)), recoloured from the rlg logo | Restyling the site |
 | Static Site Generator | Builds and audits the site | Building locally and in CI |
 
 ---
@@ -225,11 +226,11 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - **API reference**: <https://docs.rs/rlg>
 - **Developer docs**: [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - **The rlg family**: [the ecosystem table above](#the-rustlogscom-ecosystem)
-  and [rlg](https://github.com/sebastienrousseau/rlg), whose ten crates and
+  and [rlg](https://github.com/sebastienrousseau/rlg), whose eleven crates and
   this site share one version
 - The website: <https://rustlogs.com/>
 - Static Site Generator: <https://github.com/sebastienrousseau/static-site-generator>
-- Third-party licences: [`LICENSES/`](LICENSES/) and [`REUSE.toml`](REUSE.toml)
+- Third-party licences: [`THIRD-PARTY.md`](THIRD-PARTY.md), [`LICENSES/`](LICENSES/) and [`REUSE.toml`](REUSE.toml)
 
 ---
 
@@ -252,7 +253,6 @@ change in what the pages say about rlg is recorded in
 
 The site's source is available under [Apache-2.0](LICENSE-APACHE) or
 [MIT](LICENSE-MIT), at your option. The Prism theme files in `_layouts/` are
-MIT-licensed; see [`LICENSES/`](LICENSES/). rlg itself is also
+MIT-licensed; see [`THIRD-PARTY.md`](THIRD-PARTY.md). rlg itself is also
 Apache-2.0 OR MIT. The logo in `static/logo.svg` is rlg's, from
 `cloudcdn.pro/rlg/v1/logos/rlg.svg`.
-

@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Local hooks: `pre-commit install`, or `pre-commit run --all-files`.
+# The first two repos and their revs mirror rlg's .pre-commit-config.yaml.
+# Every rev is pinned; see AGENTS.md, Dependencies.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=256"]
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        # Vendored as published: the minified Prism CSS and rlg's logo.
+        exclude: ^(_layouts/skeletonic\.min\.css|static/logo\.svg)$
+      - id: trailing-whitespace
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.0
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+        # Same skips as .codespellrc, matched on pre-commit's paths.
+        exclude: ^(KEYS\.asc|.*\.(png|svg)|.*\.min\.css)$
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.2
+    hooks:
+      - id: markdownlint-cli2

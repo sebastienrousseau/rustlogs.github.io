@@ -33,7 +33,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-rlg = "0.0.22"
+rlg = "0.0.23"
 ```
 
 One Cargo feature is on by default: `config`, which loads a `Config` from TOML

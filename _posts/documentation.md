@@ -43,6 +43,13 @@ dropped in `fire()`, before it reaches the buffer.
 `Log4jXML`. The [features page](/features/#fourteen-output-formats) groups
 them by use.
 
+Since 0.0.23, `LogLevel`, a borrowed `Record` view and the 14 formats live
+in [`rlg-core`](https://crates.io/crates/rlg-core), a `#![no_std]` crate that
+needs only `alloc` and writes through `core::fmt::Write`. rlg re-exports the
+level types at their old paths and renders `Log` through it, so no code needs
+to move. `LogFormat`, the engine, the sinks and config stay in rlg, because
+they need the standard library.
+
 ## Initialisation
 
 | Call | Effect |
@@ -108,11 +115,12 @@ without its default features, so they do not pull `config` back in.
 
 ## Crates in the workspace
 
-All ten are on crates.io and released together at the same version.
+All eleven are on crates.io and released together at the same version.
 
 | Crate | What it is |
 | :--- | :--- |
 | [`rlg`](https://crates.io/crates/rlg) | The engine: ring buffer, background thread, 14 formats, native sinks |
+| [`rlg-core`](https://crates.io/crates/rlg-core) | Since 0.0.23: `LogLevel`, a borrowed `Record` and the 14 formats over `core::fmt::Write`, for `no_std` + `alloc` targets; rlg re-exports the levels |
 | [`rlg-cli`](https://crates.io/crates/rlg-cli) | The `rlg` binary: filter and convert log files |
 | [`rlg-report`](https://crates.io/crates/rlg-report) | The `rlg-report` binary and library: log summaries |
 | [`rlg-mcp`](https://crates.io/crates/rlg-mcp) | An MCP server over log files |
