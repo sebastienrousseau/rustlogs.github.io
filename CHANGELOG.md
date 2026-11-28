@@ -15,8 +15,8 @@ In lockstep with rlg 0.0.23.
 
 - **rlg-core** in every crate list (home page, About, Documentation,
   README): rlg 0.0.23's new `#![no_std]` + `alloc` crate holding
-  `LogLevel`, `LogFormat` and the 14 formatters, which rlg re-exports
-  with no API change. The site now counts eleven crates, and the
+  `LogLevel`, a borrowed `Record` and the 14 formats, which rlg
+  re-exports and renders through with no API change. The site now counts eleven crates, and the
   Features and Documentation pages say what moved.
 - `.github/workflows/scorecard.yml`: OpenSSF Scorecard
   (`ossf/scorecard-action` v2.6.0), with the same pinned actions as rlg.

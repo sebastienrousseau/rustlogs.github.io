@@ -70,8 +70,12 @@ Approved 2026-11-28, for docs lint, supply-chain scoring and local hooks
 | `reuse` | 6.3.0 (`pipx run`) | `quality-gate.yml` | `reuse lint`: REUSE licensing data |
 | `codespell` | 2.4.3 (`pipx run`; hook `v2.4.3`) | `quality-gate.yml`, pre-commit | Spelling |
 | `markdownlint-cli2` | action v25.1.0 `3ce8f712` (bundles 0.24.2); hook `v0.24.2` | `quality-gate.yml`, pre-commit | Markdown lint |
-| `pre-commit` | hooks pinned by `rev`; `pre-commit-hooks` v5.0.0 and `gitleaks` v8.24.0, as rlg pins them | `.pre-commit-config.yaml` | Local hooks |
-| `ossf/scorecard-action` | v2.6.0 `23f22cd4`, with `upload-artifact` v7.0.2 and `codeql-action/upload-sarif` v4.39.5 at rlg's SHAs | `scorecard.yml` | OpenSSF Scorecard |
+| `pre-commit` | hooks pinned by `rev` | `.pre-commit-config.yaml` | Local hooks |
+| `pre-commit-hooks` | v5.0.0, as rlg pins it | pre-commit | File hygiene hooks |
+| `gitleaks` | v8.24.0, as rlg pins it | pre-commit | Secret scan |
+| `ossf/scorecard-action` | v2.6.0 `23f22cd4` | `scorecard.yml` | OpenSSF Scorecard |
+| `actions/upload-artifact` | v7.0.2, at rlg's SHA | `scorecard.yml` | Keeps the Scorecard results |
+| `github/codeql-action/upload-sarif` | v4.39.5, at rlg's SHA | `scorecard.yml` | Publishes Scorecard results to code scanning |
 
 ## Leave alone
 

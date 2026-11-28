@@ -61,10 +61,10 @@ is a pipe or a file, and JSON whenever `RLG_ENV=production` is set. `tracing`
 events are written as `MCP`, or in the format given to `RlgLayer::with_format`
 when you use the layer.
 
-Since 0.0.23 the levels, the formats and the 14 formatters are also a crate of
-their own, [`rlg-core`](https://crates.io/crates/rlg-core): `#![no_std]` with
-`alloc`, for targets without the standard library. rlg re-exports it, so its
-API does not change.
+Since 0.0.23 the levels, a borrowed record and the 14 formats are also a crate
+of their own, [`rlg-core`](https://crates.io/crates/rlg-core): `#![no_std]`
+with `alloc`, for targets without the standard library. rlg re-exports the
+levels and renders through it, so its API and output do not change.
 
 ## Native sinks
 

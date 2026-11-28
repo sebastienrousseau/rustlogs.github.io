@@ -111,7 +111,7 @@ of every fact here.
 | :--- | :--- | :--- |
 | [rustlogs.github.io](https://github.com/sebastienrousseau/rustlogs.github.io) | This repository: content, layouts and build scripts for rustlogs.com | Changing the website |
 | [rlg](https://crates.io/crates/rlg) | The engine: ring buffer, background thread, 14 formats, native sinks | Logging from Rust |
-| [rlg-core](https://crates.io/crates/rlg-core) | Since 0.0.23: `LogLevel`, `LogFormat` and the 14 formatters, for `no_std` targets; rlg re-exports them | Levels and formats without `std` |
+| [rlg-core](https://crates.io/crates/rlg-core) | Since 0.0.23: `LogLevel`, a borrowed `Record` and the 14 formats over `core::fmt::Write`, for `no_std` + `alloc` targets; rlg re-exports the levels | Levels and formats without `std` |
 | [rlg-cli](https://crates.io/crates/rlg-cli) | The `rlg` binary: filter and convert log files | Working with logs in a shell |
 | [rlg-report](https://crates.io/crates/rlg-report) | The `rlg-report` binary and library: log summaries | Counting levels, messages and latency |
 | [rlg-mcp](https://crates.io/crates/rlg-mcp) | An MCP server over log files | Giving AI agents read access to logs |
