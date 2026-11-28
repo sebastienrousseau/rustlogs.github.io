@@ -1,8 +1,8 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Features: off-thread logging, 14 formats, native sinks and satellites | rlg"
-description: "What rlg does: a ring buffer on the calling thread, 14 output formats, os_log and journald sinks, log and tracing bridges, redaction, OpenTelemetry export, an MCP server, command-line tools and WebAssembly."
+title: "Features: off-thread logging, 14 formats, native sinks, spans and tools | rlg"
+description: "What rlg does: a ring buffer on the calling thread, 14 output formats, os_log and journald sinks, log and tracing bridges, span context and trace export, redaction, OpenTelemetry export, an MCP server, command-line tools and WebAssembly."
 keywords: "rlg features, Rust ring buffer logging, log formats, journald, os_log, rlg-redact, rlg-otlp, rlg-mcp, rlg-cli"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -100,6 +100,28 @@ let _guard = rlg::builder()
 the `tracing-layer` feature, `RlgLayer` adds rlg to an existing
 `tracing_subscriber` stack instead.
 
+## Span context and trace export
+
+**Since 0.0.19, a record emitted inside `tracing` spans carries their
+context.** With the `tracing-layer` feature, `RlgLayer` adds the fields of
+every span in scope (root first; an inner span wins a clash and the event's
+own fields win over all), fields filled in later with `Span::record`, the
+innermost span's name as `span`, the path from the root as `span_path`, and
+a `trace_id` and `span_id`.
+
+- `RlgLayer::with_span_sink` hands every closed span to an
+  `rlg::tracing::SpanSink` as a `SpanRecord`: ids, parent, name, times,
+  attributes, kind and status.
+- `RlgLayer::with_scrub` runs every record and every closed span's
+  attributes through an `rlg::tracing::Scrub`, such as rlg-redact's
+  `Redactor`.
+- rlg-otlp's `SpanExporter` (its `tracing` feature) posts closed spans to a
+  Collector's `/v1/traces` as OTLP/HTTP JSON, without the `opentelemetry`
+  crates.
+- Since 0.0.20, a root span created with a valid W3C `traceparent` field
+  joins that trace, with the remote span as its parent; a malformed value
+  starts a new trace.
+
 ## Configuration and hot reload
 
 **`Config` loads a TOML file, validates it and creates the log paths it
@@ -122,10 +144,13 @@ Load it with `Config::load(Some("rlg.toml"))`. With the `tokio` feature,
 polls the file every 250 ms and reloads it, including after an editor's save
 that renames a new file over the old one.
 
-In 0.0.15 the engine does not read its destination from the configuration:
-records go to the native sink described above, whatever
-`logging_destinations` and `log_file_path` say. The configured level applies
-when you pass the loaded configuration to `rlg::engine::ENGINE.apply_config`.
+The engine does not read its destination from the configuration on its own.
+Since 0.0.20, `rlg::engine::set_sink(PlatformSink::from_config(&config))`,
+called before the first record, routes records to the first `File` or
+`Stdout` destination; a `Network` destination is skipped, and when none
+matches the engine keeps the native sink described above. The configured
+level applies when you pass the loaded configuration to
+`rlg::engine::ENGINE.apply_config`.
 
 ## Redacting secrets and personal data
 
@@ -169,7 +194,9 @@ exporter.export_one(&record)?;
 
 The crate carries no TLS stack: it rejects an `https://` endpoint rather than
 send records in the clear, caps a collector's response headers at 16 KiB and
-times out every request. The `async` feature adds `AsyncOtlpExporter` on Tokio.
+times out every request. The default `blocking` feature provides
+`OtlpExporter`; the `async` feature adds `AsyncOtlpExporter` on Tokio, and
+the `tracing` feature adds `SpanExporter` for spans.
 
 ## Logs for AI agents over MCP
 
@@ -189,11 +216,16 @@ It also offers a `triage_error_spike` prompt, the level ladder as a resource
 stdio by default, or streamable HTTP and the older HTTP+SSE transport with
 `--transport`. Install it with `cargo install rlg-mcp`, or run the container
 image `ghcr.io/sebastienrousseau/rlg-mcp`; it is listed in the MCP registry as
-`io.github.sebastienrousseau/rlg-mcp`. Point your MCP client at the `rlg-mcp`
-command:
+`io.github.sebastienrousseau/rlg-mcp`.
+
+Since 0.0.21 it reads files only under a root: `--root <dir>`, else the
+`RLG_MCP_ROOT` environment variable, else the current directory with a
+warning. A path or glob that resolves outside the root, through `..`, an
+absolute path or a symlink, is refused. Point your MCP client at the
+`rlg-mcp` command and pass the root; `--root` becomes required in 0.0.23:
 
 ```json
-{ "mcpServers": { "rlg": { "command": "rlg-mcp" } } }
+{ "mcpServers": { "rlg": { "command": "rlg-mcp", "args": ["--root", "/var/log/app"] } } }
 ```
 
 ## Command-line tools
@@ -215,8 +247,8 @@ the same digest as JSON.
 
 Both read one record per line in the JSON shape of rlg's `Log` type: the
 fields `session_id`, `time`, `level`, `component`, `description`, `format`
-and `attributes`. In 0.0.15 that is not the shape rlg's `JSON` and `NDJSON`
-formats write, so they cannot read those formats' output back yet.
+and `attributes`. As of 0.0.22 that is still not the shape rlg's `JSON` and
+`NDJSON` formats write, so they cannot read those formats' output back.
 
 Both binaries print their own manual page (`--manpage`) and shell
 completions (`--completions`), and every GitHub release has them prebuilt,
@@ -226,8 +258,11 @@ with `rlg-mcp`, for macOS, Linux and Windows.
 
 **[rlg-tower](https://crates.io/crates/rlg-tower) is a `tower::Layer` that
 writes one record per response** for axum, hyper and other `tower` services,
-with the method, path and status in the message, and can copy a request
-header such as `traceparent` into the record.
+with the method, path and status in the message. It can copy a request
+header such as `traceparent` into the record's `trace_id`: since 0.0.21 the
+header is kept only when it is a valid W3C `traceparent` (its trace id is
+taken) or a plain id of 1 to 128 characters from `[A-Za-z0-9._:-]`, such as
+a UUID; anything else is dropped.
 
 ## Testing log output
 

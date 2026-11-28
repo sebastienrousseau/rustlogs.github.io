@@ -69,25 +69,42 @@ them by use.
 `log_level`, `log_format`, `logging_destinations` (`File`, `Stdout` or
 `Network`), `log_rotation` and `env_vars`. `Config::load(Some("rlg.toml"))`
 loads and validates it; with the `tokio` feature, `Config::load_async` and
-`Config::hot_reload_async` load it asynchronously and follow edits. In
-0.0.15 the engine still writes to the native sink whatever the destinations
-say; `rlg::engine::ENGINE.apply_config(&config)` applies the level. The
+`Config::hot_reload_async` load it asynchronously and follow edits. Loading
+needs the `config` feature, which is on by default.
+
+The engine does not pick its sink from the file on its own. Since 0.0.20,
+`rlg::engine::set_sink(PlatformSink::from_config(&config))`, called before
+the first record, routes records to the first `File` or `Stdout`
+destination; a `Network` destination is skipped, and with none that
+matches the engine keeps the native sink.
+`rlg::engine::ENGINE.apply_config(&config)` applies the level. The
 [crate README](https://github.com/sebastienrousseau/rlg/blob/main/crates/rlg/README.md#configuration)
 lists every field.
 
 ## Cargo features
 
-Everything optional is off by default.
+Two features are on by default: `config` in `rlg` and `blocking` in
+`rlg-otlp`. Every other feature is off. `rlg-cli`, `rlg-report`, `rlg-mcp`,
+`rlg-tower`, `rlg-test` and `rlg-wasm` have no features of their own.
 
-| Feature | Crate | Adds |
-| :--- | :--- | :--- |
-| `tokio` | `rlg` | `Config::load_async` and polling hot reload |
-| `tui` | `rlg` | A live terminal dashboard, started with `RLG_TUI=1` |
-| `tracing-layer` | `rlg` | `RlgLayer`, a `tracing_subscriber::Layer` |
-| `fast-queue` | `rlg` | An eight-shard ring buffer for many concurrent producers |
-| `uring` | `rlg` | The `io_uring` file sink on Linux, a scaffold |
-| `debug_enabled` | `rlg` | Verbose diagnostics from the engine itself |
-| `async` | `rlg-otlp` | `AsyncOtlpExporter` on Tokio |
+| Feature | Crate | Default | Adds |
+| :--- | :--- | :--- | :--- |
+| `config` | `rlg` | On | `Config::load`, `load_async`, `save_to_file`, `set`, hot reload and `TryFrom<env::Vars>` |
+| `tokio` | `rlg` | Off | `Config::load_async` and polling hot reload |
+| `tui` | `rlg` | Off | A live terminal dashboard, started with `RLG_TUI=1` |
+| `tracing-layer` | `rlg` | Off | `RlgLayer`, a `tracing_subscriber::Layer` with span context, `with_scrub` and `with_span_sink` |
+| `fast-queue` | `rlg` | Off | An eight-shard ring buffer for many concurrent producers |
+| `uring` | `rlg` | Off | The `io_uring` file sink on Linux, a scaffold |
+| `debug_enabled` | `rlg` | Off | Verbose diagnostics from the engine itself |
+| `blocking` | `rlg-otlp` | On | `OtlpExporter` over `std::net`, with no dependencies of its own |
+| `async` | `rlg-otlp` | Off | `AsyncOtlpExporter` on Tokio |
+| `tracing` | `rlg-otlp` | Off | `SpanExporter`: closed spans to a Collector's `/v1/traces` |
+| `tracing` | `rlg-redact` | Off | `Redactor` as an `rlg::tracing::Scrub` for `RlgLayer::with_scrub` |
+| `ebpf` | `rlg-ebpf` | Off | The `EbpfEnricher` scaffold on Linux |
+
+With `default-features = false, features = ["tracing-layer"]`, rlg builds
+without `config`, `toml` and `envy`. The companion crates depend on rlg
+without its default features, so they do not pull `config` back in.
 
 ## Crates in the workspace
 

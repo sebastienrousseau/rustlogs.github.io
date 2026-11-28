@@ -37,8 +37,8 @@ the message, rewrite a call to the fluent API:
 
 ## From tracing
 
-**Events map one to one; spans do not.** rlg records flat events with
-attributes:
+**Events map one to one; for spans, keep tracing.** An rlg record built
+with the fluent API is a flat event with attributes:
 
 ```diff
 -tracing::info!(user_id = 42, region = "eu-west-1", "authenticated");
@@ -48,11 +48,14 @@ attributes:
 +    .fire();
 ```
 
-If you rely on spans, `#[instrument]` or propagating span context between
-services, keep `tracing`. `rlg::init()` installs rlg as the `tracing`
-subscriber, and with the `tracing-layer` feature `RlgLayer` adds rlg to an
-existing subscriber stack, so tracing's events still reach rlg's formats,
-sinks and redaction.
+If you rely on spans or `#[instrument]`, keep `tracing` and add rlg to it.
+`rlg::init()` installs rlg as the `tracing` subscriber, and with the
+`tracing-layer` feature `RlgLayer` adds rlg to an existing subscriber stack.
+Since 0.0.19 every record carries the fields of the spans in scope, the
+`span` and `span_path`, and a `trace_id` and `span_id`; rlg-otlp's
+`SpanExporter` sends closed spans to an OpenTelemetry Collector, and since
+0.0.20 a root span with a `traceparent` field continues a trace from another
+service. See [span context](/features/#span-context-and-trace-export).
 
 ## From slog
 

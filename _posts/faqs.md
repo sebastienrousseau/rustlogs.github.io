@@ -42,7 +42,7 @@ rlg builds on Windows, which CI checks, and writes to standard output there. The
 
 ## Does it support spans?
 
-No. rlg records events with attributes. If you analyse hierarchical spans, keep tracing; rlg's tracing support bridges events, not span context.
+Yes, since 0.0.19, through `tracing`. With the `tracing-layer` feature, `RlgLayer` gives every record the fields of the spans in scope, the span name and path, and a `trace_id` and `span_id`. `RlgLayer::with_span_sink` receives every closed span, and rlg-otlp's `SpanExporter` sends them to an OpenTelemetry Collector's `/v1/traces`. Since 0.0.20, a root span with a W3C `traceparent` field joins that trace. You still create spans with `tracing`. See [span context](/features/#span-context-and-trace-export).
 
 ## Can an AI agent read my logs?
 
@@ -114,7 +114,7 @@ Nothing. rlg is free software under the Apache License 2.0 or the MIT licence, a
       "name": "Does it support spans?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. rlg records events with attributes. If you analyse hierarchical spans, keep tracing; rlg's tracing support bridges events, not span context."
+        "text": "Yes, since 0.0.19, through tracing. With the tracing-layer feature, RlgLayer gives every record the fields of the spans in scope, the span name and path, and a trace_id and span_id. RlgLayer::with_span_sink receives every closed span, and rlg-otlp's SpanExporter sends them to an OpenTelemetry Collector's /v1/traces. Since 0.0.20, a root span with a W3C traceparent field joins that trace. You still create spans with tracing."
       }
     },
     {

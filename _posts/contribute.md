@@ -23,7 +23,7 @@ cd rlg
 cargo check --all-features
 ```
 
-rlg targets Rust 1.88.0 and the 2024 edition. On macOS, run the integration
+rlg targets Rust 1.89.0 and the 2024 edition. On macOS, run the integration
 tests with `RLG_FALLBACK_STDOUT=1` to skip the `os_log` call.
 
 ## What every pull request passes

@@ -36,8 +36,11 @@ From the repository's
 [docs/BENCHMARKS.md](https://github.com/sebastienrousseau/rlg/blob/main/docs/BENCHMARKS.md):
 one run on a GitHub-hosted `ubuntu-latest` runner, stable Rust, release
 profile, on the 0.0.13 release branch
-([run 36802323103](https://github.com/sebastienrousseau/rlg/actions/runs/36802323103)).
-Typical time per iteration, with Criterion's 95% confidence interval.
+([run 36802323103](https://github.com/sebastienrousseau/rlg/actions/runs/36802323103)),
+published on 1 October 2026. These figures predate the 0.0.14 contention
+work below and have not been re-published since, so they describe 0.0.13,
+not 0.0.22. Typical time per iteration, with Criterion's 95% confidence
+interval.
 
 | Scenario | rlg `fire()` | `tracing::info!` | `log::info!` (no-op) |
 | :--- | ---: | ---: | ---: |
