@@ -24,7 +24,7 @@ In lockstep with rlg 0.0.22.
   adoption (0.0.20) are described, replacing the claim that spans are not
   supported; `set_sink(PlatformSink::from_config(&cfg))` routes File and
   Stdout destinations; the rlg-mcp client config passes `--root`, which
-  becomes required in 0.0.23; `journalctl -t <your-binary>`; five fuzz
+  becomes required from the first release on or after 2027-02-26; `journalctl -t <your-binary>`; five fuzz
   targets; the security page verifies v0.0.22, the signed rlg-mcp image
   and links the threat model; the changelog page covers 0.0.16 to 0.0.22;
   the benchmark figures are dated as 0.0.13's.

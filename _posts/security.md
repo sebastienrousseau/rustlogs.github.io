@@ -47,7 +47,7 @@ calls across a C boundary, each in a marked module with a safety comment:
   Reads are bounded at 64 MiB per file, 1 MiB per line (longer lines are
   skipped), 10,000 records per answer and 1,000 glob matches. Its HTTP
   transports cap a message at 1 MiB and open sessions at 64 by default. `--root`
-  becomes required in 0.0.23.
+  becomes required from the first release on or after 2027-02-26.
 - No field can forge a record: since 0.0.21 every text format escapes
   control characters and its own delimiters, and journald values with line
   breaks use the binary field form.

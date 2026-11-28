@@ -19,8 +19,9 @@ lead: "The recent releases, summarised from the project's CHANGELOG.md, dated by
 
 - Documentation and compliance fixes across the workspace; no API or
   behaviour change from 0.0.21.
-- The breaking milestone planned for this release, including a required
-  `--root` for `rlg-mcp`, moves to 0.0.23.
+- The breaking milestone planned for this release moves to 0.0.23.
+  `rlg-mcp` without `--root` stays deprecated, with a warning, and
+  becomes an error from the first release on or after 2027-02-26.
 - rustlogs.com joins the release family and ships as 0.0.22 with it.
 
 ## 0.0.21, 28 November 2026

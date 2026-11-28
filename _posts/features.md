@@ -222,7 +222,8 @@ Since 0.0.21 it reads files only under a root: `--root <dir>`, else the
 `RLG_MCP_ROOT` environment variable, else the current directory with a
 warning. A path or glob that resolves outside the root, through `..`, an
 absolute path or a symlink, is refused. Point your MCP client at the
-`rlg-mcp` command and pass the root; `--root` becomes required in 0.0.23:
+`rlg-mcp` command and pass the root; `--root` becomes required from the first release on or
+after 2027-02-26:
 
 ```json
 { "mcpServers": { "rlg": { "command": "rlg-mcp", "args": ["--root", "/var/log/app"] } } }
