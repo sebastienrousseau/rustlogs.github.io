@@ -26,7 +26,8 @@ standard output elsewhere. It is dual-licensed under Apache-2.0 or MIT.
 
 ## What else is in the box?
 
-Nine companion crates, released at the same version as the engine: command-line
+Ten companion crates, released at the same version as the engine: a `no_std`
+core with the levels and the 14 formats (since 0.0.23), command-line
 tools to filter, convert and summarise logs, an MCP server that gives AI
 agents access to log files, an OpenTelemetry exporter, a redactor for secrets
 and personal data, access logs for `tower` services, test helpers and

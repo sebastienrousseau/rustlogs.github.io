@@ -43,6 +43,11 @@ dropped in `fire()`, before it reaches the buffer.
 `Log4jXML`. The [features page](/features/#fourteen-output-formats) groups
 them by use.
 
+Since 0.0.23, `LogLevel`, `LogFormat` and the 14 formatters live in
+[`rlg-core`](https://crates.io/crates/rlg-core), a `#![no_std]` crate that
+needs only `alloc`. rlg re-exports them, so `rlg::LogLevel` and
+`rlg::LogFormat` are unchanged and no code needs to move.
+
 ## Initialisation
 
 | Call | Effect |
@@ -108,11 +113,12 @@ without its default features, so they do not pull `config` back in.
 
 ## Crates in the workspace
 
-All ten are on crates.io and released together at the same version.
+All eleven are on crates.io and released together at the same version.
 
 | Crate | What it is |
 | :--- | :--- |
 | [`rlg`](https://crates.io/crates/rlg) | The engine: ring buffer, background thread, 14 formats, native sinks |
+| [`rlg-core`](https://crates.io/crates/rlg-core) | Since 0.0.23: `LogLevel`, `LogFormat` and the 14 formatters, for `no_std` targets; rlg re-exports them |
 | [`rlg-cli`](https://crates.io/crates/rlg-cli) | The `rlg` binary: filter and convert log files |
 | [`rlg-report`](https://crates.io/crates/rlg-report) | The `rlg-report` binary and library: log summaries |
 | [`rlg-mcp`](https://crates.io/crates/rlg-mcp) | An MCP server over log files |

@@ -27,7 +27,7 @@ published on crates.io in February 2023.
 
 | | |
 | :--- | :--- |
-| **Crates** | `rlg` and nine companion crates, all on crates.io |
+| **Crates** | `rlg` and ten companion crates, all on crates.io |
 | **Language** | Rust, 2024 edition |
 | **Minimum Rust version** | 1.89.0 |
 | **Licence** | Apache-2.0 or MIT, at your option |
@@ -42,7 +42,7 @@ published on crates.io in February 2023.
 rlg follows Semantic Versioning and is at 0.0.x, so under Cargo's rules every
 release may be breaking. Breaking changes are marked **Breaking** in the
 CHANGELOG, and that includes a change to the bytes a format produces for the
-same record. All ten crates are released together at the same version. A rise
+same record. All eleven crates are released together at the same version. A rise
 in the minimum Rust version gets its own CHANGELOG entry with the reason.
 This website is released in lockstep with the crates: rustlogs.com 0.0.22
 describes rlg 0.0.22.

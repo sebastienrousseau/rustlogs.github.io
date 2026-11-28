@@ -3,7 +3,7 @@ name: "rlg"
 short_name: "rlg"
 title: "Features: off-thread logging, 14 formats, native sinks, spans and tools | rlg"
 description: "What rlg does: a ring buffer on the calling thread, 14 output formats, os_log and journald sinks, log and tracing bridges, span context and trace export, redaction, OpenTelemetry export, an MCP server, command-line tools and WebAssembly."
-keywords: "rlg features, Rust ring buffer logging, log formats, journald, os_log, rlg-redact, rlg-otlp, rlg-mcp, rlg-cli"
+keywords: "rlg features, Rust ring buffer logging, log formats, journald, os_log, rlg-core, no_std, rlg-redact, rlg-otlp, rlg-mcp, rlg-cli"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -60,6 +60,11 @@ unless you call `.format(...)`. Records from the `log` facade use the format
 is a pipe or a file, and JSON whenever `RLG_ENV=production` is set. `tracing`
 events are written as `MCP`, or in the format given to `RlgLayer::with_format`
 when you use the layer.
+
+Since 0.0.23 the levels, the formats and the 14 formatters are also a crate of
+their own, [`rlg-core`](https://crates.io/crates/rlg-core): `#![no_std]` with
+`alloc`, for targets without the standard library. rlg re-exports it, so its
+API does not change.
 
 ## Native sinks
 

@@ -38,7 +38,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 
 **The rustlogs.com ecosystem**
 
-- [The rustlogs.com ecosystem](#the-rustlogscom-ecosystem): the site, the ten rlg crates it describes, the theme and the generator
+- [The rustlogs.com ecosystem](#the-rustlogscom-ecosystem): the site, the eleven rlg crates it describes, the theme and the generator
 
 **Library reference**
 
@@ -111,6 +111,7 @@ of every fact here.
 | :--- | :--- | :--- |
 | [rustlogs.github.io](https://github.com/sebastienrousseau/rustlogs.github.io) | This repository: content, layouts and build scripts for rustlogs.com | Changing the website |
 | [rlg](https://crates.io/crates/rlg) | The engine: ring buffer, background thread, 14 formats, native sinks | Logging from Rust |
+| [rlg-core](https://crates.io/crates/rlg-core) | Since 0.0.23: `LogLevel`, `LogFormat` and the 14 formatters, for `no_std` targets; rlg re-exports them | Levels and formats without `std` |
 | [rlg-cli](https://crates.io/crates/rlg-cli) | The `rlg` binary: filter and convert log files | Working with logs in a shell |
 | [rlg-report](https://crates.io/crates/rlg-report) | The `rlg-report` binary and library: log summaries | Counting levels, messages and latency |
 | [rlg-mcp](https://crates.io/crates/rlg-mcp) | An MCP server over log files | Giving AI agents read access to logs |
@@ -225,7 +226,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - **API reference**: <https://docs.rs/rlg>
 - **Developer docs**: [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - **The rlg family**: [the ecosystem table above](#the-rustlogscom-ecosystem)
-  and [rlg](https://github.com/sebastienrousseau/rlg), whose ten crates and
+  and [rlg](https://github.com/sebastienrousseau/rlg), whose eleven crates and
   this site share one version
 - The website: <https://rustlogs.com/>
 - Static Site Generator: <https://github.com/sebastienrousseau/static-site-generator>
