@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/sebastienrousseau/rlg/security/advisories/new
+    about: Report privately, never in a public issue. See SECURITY.md.
+  - name: A problem with the rlg library
+    url: https://github.com/sebastienrousseau/rlg/issues
+    about: Bugs and feature requests for the crates go to the rlg repository.

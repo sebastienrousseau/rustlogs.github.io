@@ -41,8 +41,28 @@ calls across a C boundary, each in a marked module with a safety comment:
 - `rlg-otlp` caps a collector's response headers at 16 KiB, times out every
   request and refuses `https://` endpoints, since it has no TLS stack of its
   own.
+- `rlg-mcp` reads only regular files under its log root (`--root`, else
+  `RLG_MCP_ROOT`, else the current directory with a warning); a path outside
+  it, through `..`, an absolute path or a symlink, gets one refusal message.
+  Reads are bounded at 64 MiB per file, 1 MiB per line (longer lines are
+  skipped), 10,000 records per answer and 1,000 glob matches. Its HTTP
+  transports cap a message at 1 MiB and open sessions at 64 by default. `--root`
+  becomes required from the first release on or after 2027-02-26.
+- No field can forge a record: since 0.0.21 every text format escapes
+  control characters and its own delimiters, and journald values with line
+  breaks use the binary field form.
+- `rlg-otlp` refuses an endpoint URL with control characters, spaces or
+  non-ASCII, and resolves DNS within the request deadline.
+- Log files are created `0640` and directories `0750` on Unix, and rotation
+  never overwrites an archive.
+- `Config`'s `Debug` output and `Config::diff` hide `env_vars` values, and
+  `rlg-tower` logs a trace header only when it is a `traceparent` or a short
+  plain id.
 - Records still in the buffer when the process is killed, before the
   `FlushGuard` is dropped, are lost.
+
+The [threat model](https://github.com/sebastienrousseau/rlg/blob/main/docs/THREAT-MODEL.md)
+names every trust boundary, what protects it and what is still open.
 
 ## What is checked, and how often?
 
@@ -51,7 +71,7 @@ calls across a C boundary, each in a marked module with a safety comment:
 | Miri | Undefined behaviour in the engine and the `syslog` call | Every push to `main`, and pull requests touching the engine |
 | Loom | The shutdown handshake and the session counter under every thread interleaving | Pull requests touching the engine |
 | Kani | The level conversion and the session counter, model-checked | Merges to `main` and weekly |
-| cargo-fuzz | Four targets: record parsing, format names, config loading, redaction | 30 seconds each on every pull request |
+| cargo-fuzz | Five targets: record parsing, format names, config loading, redaction, rendering one line (`render_one_line`) | 30 seconds each when the Fuzz Smoke workflow is run by hand |
 | proptest | Format output, the single-line NDJSON rule, filters | Every test run |
 | cargo-semver-checks | Unannounced breaking changes | Pull requests touching the crates |
 
@@ -72,7 +92,7 @@ For release 0.0.15 and later, each bill of materials has a Sigstore bundle
 beside it. With cosign 3 or later:
 
 ```bash
-TAG=v0.0.15
+TAG=v0.0.22
 BASE="https://github.com/sebastienrousseau/rlg/releases/download/${TAG}"
 for f in sbom.spdx.json sbom.cyclonedx.json; do
   curl -sLO "${BASE}/${f}"
@@ -92,3 +112,15 @@ and a `.crt` per file instead; the
 covers both, and how to check a release tag's SSH signature against the
 keys in `KEYS.asc`. The prebuilt binaries are listed with their SHA-256 in
 each release's `SHA256SUMS` file.
+
+### The rlg-mcp container image
+
+Since 0.0.21 the `ghcr.io/sebastienrousseau/rlg-mcp` image is built with
+provenance and an SBOM and signed keyless with cosign. Verify it before you
+run it:
+
+```bash
+cosign verify ghcr.io/sebastienrousseau/rlg-mcp:0.0.22 \
+  --certificate-identity-regexp '^https://github.com/sebastienrousseau/rlg/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```

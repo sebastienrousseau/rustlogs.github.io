@@ -26,7 +26,7 @@ standard output elsewhere. It is dual-licensed under Apache-2.0 or MIT.
 
 ## What else is in the box?
 
-Nine satellite crates, released at the same version as the engine: command-line
+Nine companion crates, released at the same version as the engine: command-line
 tools to filter, convert and summarise logs, an MCP server that gives AI
 agents access to log files, an OpenTelemetry exporter, a redactor for secrets
 and personal data, access logs for `tower` services, test helpers and
@@ -35,8 +35,9 @@ WebAssembly bindings. The [features page](/features/) covers each one.
 ## When is it the wrong choice?
 
 When you log a few records a second, a background thread and a large buffer
-buy nothing a synchronous logger does not already give you. When spans are
-what you analyse, use `tracing`. When every record must survive a crash,
+buy nothing a synchronous logger does not already give you. When you need
+`#[instrument]`, sampling or the OpenTelemetry SDK's span processors, keep
+`tracing` and add rlg to it as a layer. When every record must survive a crash,
 remember that records wait in memory until the background thread writes them.
 The [FAQ](/faqs/) lists the other limits.
 

@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+name: Bug report
+description: A page on rustlogs.com is wrong, broken or out of date.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security issues go through SECURITY.md, not here. Problems in the
+        rlg library itself belong in https://github.com/sebastienrousseau/rlg/issues.
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: For example `https://rustlogs.com/getting-started/`.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and platform
+      description: Only if the problem is in how the page renders or behaves.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What the page says or does
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should say or do
+      description: For a factual error, link the rlg source, CHANGELOG or docs that show it.
+    validations:
+      required: true

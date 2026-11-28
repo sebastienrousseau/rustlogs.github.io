@@ -18,7 +18,7 @@ nav_docs: "true"
 ---
 ## What do I need?
 
-Rust 1.88.0 or newer: rlg's declared minimum supported Rust version, which CI
+Rust 1.89.0 or newer: rlg's declared minimum supported Rust version, which CI
 builds every library and binary on. rlg uses the 2024 edition. The native
 sinks need macOS or Linux; elsewhere, including Windows, rlg writes to
 standard output.
@@ -33,10 +33,12 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-rlg = "0.0.15"
+rlg = "0.0.22"
 ```
 
-No Cargo features are on by default.
+One Cargo feature is on by default: `config`, which loads a `Config` from TOML
+files and the environment. The [API guide](/documentation/#cargo-features)
+lists every feature of every crate.
 
 ## How do I write a record?
 
@@ -65,8 +67,9 @@ to the background thread.
 ## Where does the record go?
 
 To the platform's log. On macOS, read it with `log show --last 1m`; on Linux,
-with `journalctl -t rlg`. To see records on standard output while you work,
-set `RLG_FALLBACK_STDOUT=1`:
+with `journalctl -t <your-binary>`: rlg sends the program name as
+`SYSLOG_IDENTIFIER`. To see records on standard output while you work, set
+`RLG_FALLBACK_STDOUT=1`:
 
 ```bash
 RLG_FALLBACK_STDOUT=1 cargo run
