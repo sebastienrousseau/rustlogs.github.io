@@ -1,0 +1,26 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//
+// markdownlint configuration (markdownlint-cli2, run in CI and
+// pre-commit). Modelled on rlg's.
+{
+  "config": {
+    // Tables, URLs and long code references cannot wrap.
+    "MD013": false,
+    // The README template mandates a centred header built from these
+    // elements, and pages carry JSON-LD in a <script> block; anything
+    // else is still flagged.
+    "MD033": {
+      "allowed_elements": ["p", "img", "h1", "a", "br", "code", "details", "summary", "sub", "sup", "kbd", "script"]
+    },
+    // Files open with an SPDX comment or front matter, before the heading.
+    "MD041": false,
+    // Keep-a-Changelog repeats "### Added" under each release.
+    "MD024": { "siblings_only": true },
+    // The README template's Contents block groups links under bold
+    // labels ("**Getting started**"), which this rule reads as headings.
+    "MD036": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": [".git/**", "docs/**", "public/**", "_build/**", "**/node_modules/**"]
+}

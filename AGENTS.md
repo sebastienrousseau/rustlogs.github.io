@@ -38,8 +38,9 @@ prettier but wrong is a regression.
 5. **No new dependencies** (standards `AGENTS.md` §11). No new GitHub
    Action, tool installed by CI or pre-commit, container image, or npm
    or pip package without the maintainer's explicit approval of that
-   named dependency. The build needs only `ssg`, Python 3's standard
-   library and Chrome; keep it that way.
+   named dependency, recorded under [Dependencies](#dependencies). The
+   build needs only `ssg`, Python 3's standard library and Chrome; keep
+   it that way.
 6. **Keep the gates.** Do not lower the contrast ratios, the 10/10
    quality gate or any `ssg audit` gate to make a build pass.
 
@@ -54,11 +55,29 @@ verifies every `#fragment` and SRI hash, renders the social images and
 runs `ssg audit`: what CI runs on every pull request and before every
 deploy. CI pins ssg 0.0.69 by SHA-256.
 
+## Dependencies
+
+Following rlg's `docs/DEPENDENCIES.md` ("Adding one"): nothing lands
+without the maintainer's explicit approval of that named dependency,
+recorded here in the same change. An approval never covers a second
+dependency; updating a pinned version for a fix is expected.
+
+Approved 2026-11-28, for docs lint, supply-chain scoring and local hooks
+(none is used by `make build`):
+
+| Dependency | Pinned | Used in | Purpose |
+| :--- | :--- | :--- | :--- |
+| `reuse` | 6.3.0 (`pipx run`) | `quality-gate.yml` | `reuse lint`: REUSE licensing data |
+| `codespell` | 2.4.3 (`pipx run`; hook `v2.4.3`) | `quality-gate.yml`, pre-commit | Spelling |
+| `markdownlint-cli2` | action v25.1.0 `3ce8f712` (bundles 0.24.2); hook `v0.24.2` | `quality-gate.yml`, pre-commit | Markdown lint |
+| `pre-commit` | hooks pinned by `rev`; `pre-commit-hooks` v5.0.0 and `gitleaks` v8.24.0, as rlg pins them | `.pre-commit-config.yaml` | Local hooks |
+| `ossf/scorecard-action` | v2.6.0 `23f22cd4`, with `upload-artifact` v7.0.2 and `codeql-action/upload-sarif` v4.39.5 at rlg's SHAs | `scorecard.yml` | OpenSSF Scorecard |
+
 ## Leave alone
 
 - `docs/` is build output and is gitignored; never edit or commit it.
-- `LICENSES/` and the Prism theme files in `_layouts/` keep their MIT
-  notice; see `LICENSES/README.md`.
+- `LICENSES/` holds only SPDX licence texts (`reuse lint`). The Prism
+  theme files in `_layouts/` keep their MIT notice; see `THIRD-PARTY.md`.
 - `LICENSE-*`, `KEYS.asc` (a copy of rlg's) and signing configuration
   change only when the task is explicitly about them.
 - Published tags and releases are immutable.

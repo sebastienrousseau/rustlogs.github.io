@@ -14,8 +14,9 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2024-2026 Sebastien Rousseau"
 SPDX-License-Identifier = "Apache-2.0 OR MIT"
 
-# Files from the Prism theme (MIT, LICENSES/PRISM-THEME-MIT.txt). See
-# LICENSES/README.md for which files are Prism's and which are adapted.
+# Files from the Prism theme (MIT, LICENSES/MIT.txt; the theme's notice
+# is in THIRD-PARTY.md, which says which files are Prism's and which are
+# adapted).
 [[annotations]]
 path = [
   "_layouts/404.html",
@@ -26,7 +27,6 @@ path = [
   "_layouts/skeletonic.min.css",
   "_layouts/styles.css",
   "_layouts/theme-init.js",
-  "LICENSES/PRISM-THEME-MIT.txt",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Sebastien Rousseau"

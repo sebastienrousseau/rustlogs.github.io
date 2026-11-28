@@ -45,7 +45,14 @@ Any failure stops the build, so a passing build is a deployable one.
 ## CI
 
 - `.github/workflows/quality-gate.yml` runs `make build` on every pull
-  request into `main`.
+  request into `main`, and a docs-lint job: markdownlint-cli2
+  (`.markdownlint-cli2.jsonc`), codespell (`.codespellrc`) and
+  `reuse lint`.
+- `.github/workflows/scorecard.yml` runs OpenSSF Scorecard weekly and on
+  pushes to `main`.
+- `.pre-commit-config.yaml` runs the same Markdown and spelling checks,
+  plus whitespace, YAML/TOML and gitleaks, locally:
+  `pre-commit run --all-files`.
 - `.github/workflows/pages.yml` runs it on `main` and deploys `docs/` to
   GitHub Pages.
 - `.github/dependabot.yml` keeps the SHA-pinned actions current.
