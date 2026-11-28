@@ -253,7 +253,7 @@ the same digest as JSON.
 
 Both read one record per line in the JSON shape of rlg's `Log` type: the
 fields `session_id`, `time`, `level`, `component`, `description`, `format`
-and `attributes`. As of 0.0.22 that is still not the shape rlg's `JSON` and
+and `attributes`. As of 0.0.23 that is still not the shape rlg's `JSON` and
 `NDJSON` formats write, so they cannot read those formats' output back.
 
 Both binaries print their own manual page (`--manpage`) and shell

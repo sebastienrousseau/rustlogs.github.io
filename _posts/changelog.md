@@ -1,9 +1,9 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Changelog: rlg releases up to 0.0.22 | rlg"
-description: "What changed in rlg's recent releases, from the smaller dependency tree in 0.0.13 to span export, signed images and injection-proof output in 0.0.22, with links to the full changelog."
-keywords: "rlg changelog, rlg releases, rlg 0.0.22, rlg 0.0.21, rlg 0.0.20, rlg 0.0.19"
+title: "Changelog: rlg releases up to 0.0.23 | rlg"
+description: "What changed in rlg's recent releases, from the smaller dependency tree in 0.0.13 to span export and signed images, injection-proof output in 0.0.21 and a no_std core in 0.0.23, with links to the full changelog."
+keywords: "rlg changelog, rlg releases, rlg 0.0.23, rlg 0.0.22, rlg 0.0.21, rlg 0.0.20, rlg 0.0.19"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -15,6 +15,14 @@ eyebrow: "Changelog"
 headline: "rlg releases up to 28 November 2026"
 lead: "The recent releases, summarised from the project's CHANGELOG.md, dated by their GitHub releases."
 ---
+## 0.0.23, 28 November 2026
+
+- New crate `rlg-core`: `LogLevel`, a borrowed `Record` and the 14 formats
+  in `#![no_std]` + `alloc`, building for bare-metal targets. rlg re-exports
+  the levels and renders through it; no API or output change.
+- CI adds spelling, REUSE licensing and per-feature builds.
+- The breaking milestone moves to 0.0.24.
+
 ## 0.0.22, 28 November 2026
 
 - Documentation and compliance fixes across the workspace; no API or

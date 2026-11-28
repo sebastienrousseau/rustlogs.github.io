@@ -7,7 +7,7 @@ All notable changes to rustlogs.com are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The site's version follows rlg's, in lockstep, from 0.0.22.
 
-## [0.0.23] - Unreleased
+## [0.0.23] - 2026-11-28
 
 In lockstep with rlg 0.0.23.
 

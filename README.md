@@ -18,7 +18,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
   <a href="https://github.com/sebastienrousseau/rustlogs.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/rustlogs.github.io/pages.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://rustlogs.com/"><img src="https://img.shields.io/website?url=https%3A%2F%2Frustlogs.com&style=for-the-badge&labelColor=555555&label=rustlogs.com" alt="Website" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/rustlogs.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/rustlogs.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.0.22-e6602e.svg?style=for-the-badge" alt="Version 0.0.22" height="28" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.0.23-e6602e.svg?style=for-the-badge" alt="Version 0.0.23" height="28" /></a>
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
 </p>
 
