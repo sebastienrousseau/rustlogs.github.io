@@ -11,7 +11,7 @@ publishing others' private information are not accepted.
 
 ## Reporting
 
-Report unacceptable behaviour to `sebastian.rousseau@gmail.com` with
+Report unacceptable behaviour through [GitHub private reporting](https://github.com/sebastienrousseau/rustlogs.github.io/security/advisories/new) with
 the subject `[CONDUCT][rustlogs.com]`. Reports are kept confidential.
 The maintainer may remove, edit or reject contributions that break this
 code, and may ban a contributor who does.
