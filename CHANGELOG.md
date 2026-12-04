@@ -7,6 +7,45 @@ All notable changes to rustlogs.com are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The site's version follows rlg's, in lockstep, from 0.0.22.
 
+## [0.0.24] - Unreleased
+
+rlg 0.0.24 is not published yet; the pages describe rlg 0.0.23, the
+latest release on crates.io.
+
+### Added
+
+- `scripts/check-seo.py` runs in `make build` and fails on the URL
+  defects Ahrefs Site Audit reports: internal links to `index.html` or
+  `.html`, sitemap entries that are not a page's canonical URL, hreflang
+  and `og:url` values that differ from the canonical, and published URLs
+  on a development host.
+- `make theme-sync`, and a "Layouts match the theme" job in the quality
+  gate that fails when `_layouts/` differs from `themes/rustlogs` in
+  ssg-themes.github.io at the pinned commit.
+
+### Changed
+
+- The layouts now come from the `rustlogs` site theme in
+  ssg-themes.github.io. With them the site takes the gallery's 44px
+  round mode control, masthead links at least 44px wide (WCAG 2.5.5), a
+  Display P3 block for the accent and focus colours, and a code comment
+  colour that follows the mode toggle (the generator's drops to about
+  2:1 when the toggle disagrees with the system scheme).
+- Built with ssg 0.0.77 (was 0.0.69), the latest release, in both
+  workflows; README, DEVELOPMENT.md and AGENTS.md name the new pin.
+- Every page title is 30 to 60 characters and every description 70 to
+  160, the ranges Ahrefs checks; fourteen pages were outside them.
+- The colophon, accessibility and terms pages name the site's own theme,
+  built on Prism.
+
+### Fixed
+
+- `SECURITY.md` and the security page sent reporters to "the email
+  address in the library's security policy"; reports now go only
+  through GitHub's private advisory form.
+- `CODE_OF_CONDUCT.md` sends conduct reports through GitHub private
+  reporting instead of a personal email address.
+
 ## [0.0.23] - 2026-11-28
 
 In lockstep with rlg 0.0.23.
@@ -82,5 +121,6 @@ In lockstep with rlg 0.0.22.
 - Google Analytics, reCAPTCHA and the third-party scripts the old pages
   loaded; the site sets no cookies.
 
-[0.0.23]: https://github.com/sebastienrousseau/rustlogs.github.io/compare/v0.0.22...HEAD
+[0.0.24]: https://github.com/sebastienrousseau/rustlogs.github.io/compare/v0.0.23...feat/v0.0.24
+[0.0.23]: https://github.com/sebastienrousseau/rustlogs.github.io/compare/v0.0.22...v0.0.23
 [0.0.22]: https://github.com/sebastienrousseau/rustlogs.github.io/releases/tag/v0.0.22
