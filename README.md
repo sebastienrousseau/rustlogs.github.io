@@ -11,7 +11,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 <h1 align="center">rustlogs.com</h1>
 
 <p align="center">
-  The website for rlg (RustLogs), a structured logging library for Rust, released in lockstep with it and built with Static Site Generator and the Prism theme.
+  The website for rlg (RustLogs), a structured logging library for Rust, released in lockstep with it and built with Static Site Generator and its rustlogs theme.
 </p>
 
 <p align="center">
@@ -122,7 +122,7 @@ of every fact here.
 | [rlg-test](https://crates.io/crates/rlg-test) | Capturing and asserting on records in tests | Testing log output |
 | [rlg-wasm](https://crates.io/crates/rlg-wasm) | WebAssembly bindings | Logging from browsers and edge runtimes |
 | [rlg-ebpf](https://crates.io/crates/rlg-ebpf) | Process enrichment; the eBPF enricher is a scaffold | Adding host context to records |
-| Prism theme | The design, from ssg-themes.github.io (MIT, see [`THIRD-PARTY.md`](THIRD-PARTY.md)), recoloured from the rlg logo | Restyling the site |
+| rustlogs theme | The layouts, kept in `themes/rustlogs` in ssg-themes.github.io (MIT, see [`THIRD-PARTY.md`](THIRD-PARTY.md)); derived from Prism and recoloured from the rlg logo | Restyling the site |
 | Static Site Generator | Builds and audits the site | Building locally and in CI |
 
 ---
@@ -195,7 +195,7 @@ reference is the rlg repository, the user manual at
 ## Development
 
 ```bash
-make build       # contrast, ssg build, anchors, post-build checks, og images, ssg audit
+make build       # contrast, ssg build, anchors, post-build checks, og images, URL checks, ssg audit
 make serve       # build and serve locally
 make screenshot  # render static/images/screenshot.png from the build
 make clean       # remove build output
@@ -206,6 +206,13 @@ make clean       # remove build output
 GitHub Pages. [`DEVELOPMENT.md`](DEVELOPMENT.md) describes each check, the
 layout and the release model; [`CONTRIBUTING.md`](CONTRIBUTING.md) and
 [`AGENTS.md`](AGENTS.md) give the rules for a change.
+
+`_layouts/` is a copy of `themes/rustlogs` in
+[ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+Change a layout there first, then run `make theme-sync
+THEME_DIR=<checkout>/themes/rustlogs` here and bump `THEME_SHA` in
+`.github/workflows/quality-gate.yml` in the same pull request; CI fails
+when the two differ.
 
 ---
 
@@ -253,7 +260,7 @@ change in what the pages say about rlg is recorded in
 ## License
 
 The site's source is available under [Apache-2.0](LICENSE-APACHE) or
-[MIT](LICENSE-MIT), at your option. The Prism theme files in `_layouts/` are
-MIT-licensed; see [`THIRD-PARTY.md`](THIRD-PARTY.md). rlg itself is also
+[MIT](LICENSE-MIT), at your option. The theme files in `_layouts/`, derived from
+Prism, are MIT-licensed; see [`THIRD-PARTY.md`](THIRD-PARTY.md). rlg itself is also
 Apache-2.0 OR MIT. The logo in `static/logo.svg` is rlg's, from
 `cloudcdn.pro/rlg/v1/logos/rlg.svg`.

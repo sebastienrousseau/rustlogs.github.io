@@ -62,7 +62,7 @@ Any failure stops the build, so a passing build is a deployable one.
 | Path | Holds |
 | :--- | :--- |
 | `_posts/` | One Markdown file per page, with typed front matter |
-| `_layouts/` | Templates, styles and scripts (the Prism theme) |
+| `_layouts/` | Templates, styles and scripts, copied from `themes/rustlogs` in ssg-themes.github.io (derived from Prism) |
 | `static/` | The logo and the README screenshot |
 | `scripts/` | The build checks above |
 | `.well-known/` | `security.txt` (RFC 9116) |
