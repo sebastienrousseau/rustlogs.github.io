@@ -1,8 +1,8 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Getting started with rlg: add the crate and write a first record | rlg"
-description: "Add rlg to a Rust project, initialise it, fire a structured record, choose a format and a level, and see where the record goes on macOS, Linux and other systems."
+title: "Getting started with rlg: a first record | rlg"
+description: "Add rlg to a Rust project, fire a structured record, choose a format and a level, and see where the record goes on macOS, Linux and others."
 keywords: "rlg getting started, cargo add rlg, Rust structured logging example, rlg init"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

@@ -2,7 +2,7 @@
 name: "rlg"
 short_name: "rlg"
 title: "About rlg and its author, Sebastien Rousseau | rlg"
-description: "Who builds rlg, and the facts about the project: its crates, licence, minimum Rust version, latest release, versioning policy and where its source and security policy live."
+description: "Who builds rlg, and the facts about it: its crates, licence, minimum Rust version, latest release, versioning and security policy."
 keywords: "rlg author, sebastien rousseau, RustLogs, rlg licence, rlg versions"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

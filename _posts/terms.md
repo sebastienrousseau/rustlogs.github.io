@@ -1,8 +1,8 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Terms of use | rlg"
-description: "The terms for using rustlogs.com and the licences that apply to rlg and to this website's source."
+title: "Terms of use for rustlogs.com and rlg | rlg"
+description: "The terms for using rustlogs.com, and the licences that apply to rlg and to the source of this website, Apache-2.0 or MIT."
 keywords: "rlg terms, rlg licence"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -28,7 +28,7 @@ with no warranty.
 The source of rustlogs.com is available under Apache-2.0 or MIT, at your
 option, in the
 [rustlogs.github.io repository](https://github.com/sebastienrousseau/rustlogs.github.io).
-Its theme, Prism, is MIT-licensed.
+Its theme is built on Prism, which is MIT-licensed.
 
 ## Anything else?
 

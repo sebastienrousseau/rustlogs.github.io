@@ -1,8 +1,8 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Contact the rlg project | rlg"
-description: "Send a question or feedback about rlg or rustlogs.com. Bugs and feature requests are best filed as GitHub issues, and security reports go through the private advisory form."
+title: "Contact the rlg project and its maintainer | rlg"
+description: "Send a question or feedback about rlg or rustlogs.com. File bugs as GitHub issues and security reports through the private advisory form."
 keywords: "contact rlg, rlg support, rlg feedback, RustLogs contact"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

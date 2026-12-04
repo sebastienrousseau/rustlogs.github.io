@@ -1,8 +1,8 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Features: off-thread logging, 14 formats, native sinks, spans and tools | rlg"
-description: "What rlg does: a ring buffer on the calling thread, 14 output formats, os_log and journald sinks, log and tracing bridges, span context and trace export, redaction, OpenTelemetry export, an MCP server, command-line tools and WebAssembly."
+title: "rlg features: off-thread logging, 14 formats | rlg"
+description: "What rlg does: a ring buffer on the calling thread, 14 output formats, native sinks, tracing bridges, trace export, redaction and tools."
 keywords: "rlg features, Rust ring buffer logging, log formats, journald, os_log, rlg-core, no_std, rlg-redact, rlg-otlp, rlg-mcp, rlg-cli"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

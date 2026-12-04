@@ -1,7 +1,7 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Accessibility statement | rlg"
+title: "Accessibility statement for rustlogs.com | rlg"
 description: "How rustlogs.com is built to be accessible, how it is checked on every build, and how to report a barrier."
 keywords: "rlg accessibility, accessibility statement"
 author: "Sebastien Rousseau"
@@ -17,8 +17,8 @@ lead: "rustlogs.com aims to be usable by everyone, with any input device and any
 ---
 ## How is the site built for accessibility?
 
-- The site uses the Prism theme with colours taken from the rlg logo.
-  Every text colour pair is checked at a contrast ratio of at least 7:1, and
+- The site uses its own theme, built on Prism, with colours taken from the
+  rlg logo. Every text colour pair is checked at a contrast ratio of at least 7:1, and
   borders and focus rings at 3:1, in light and dark mode; the build fails if
   one falls short.
 - Navigation works without JavaScript; the menus are disclosure buttons with

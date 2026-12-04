@@ -1,8 +1,8 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Security: reporting, memory safety, checks and verifying a release | rlg"
-description: "How to report a vulnerability in rlg, where unsafe code is allowed, the checks that run on the engine and its inputs, the supply-chain controls, and how to verify a release."
+title: "rlg security: reporting, checks and verification | rlg"
+description: "How to report a vulnerability in rlg, where unsafe code is allowed, the checks on the engine, supply-chain controls and release verification."
 keywords: "rlg security, rlg vulnerability report, Rust logging unsafe, rlg sbom, cosign verify rlg"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -19,11 +19,10 @@ nav_security: "true"
 ## How do I report a vulnerability?
 
 Privately, through
-[GitHub's advisory form](https://github.com/sebastienrousseau/rlg/security/advisories/new)
-or by the email address in rlg's
-[security policy](https://github.com/sebastienrousseau/rlg/security/policy).
-Please do not open a public issue. Include a minimal reproducer, the affected
-version and your assessment of the impact. The policy aims to acknowledge a
+[GitHub's advisory form](https://github.com/sebastienrousseau/rlg/security/advisories/new);
+rlg's [security policy](https://github.com/sebastienrousseau/rlg/security/policy)
+says what happens next. Please do not open a public issue. Include a
+minimal reproducer, the affected version and your assessment of the impact. The policy aims to acknowledge a
 report within 5 business days. Only the latest published 0.0.x release
 receives security fixes.
 

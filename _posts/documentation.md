@@ -1,8 +1,8 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "API guide: records, levels, formats, configuration and Cargo features | rlg"
-description: "A guide to rlg's API: building and firing a record, the levels, the 14 formats, the builder and environment variables, TOML configuration, Cargo features and the crates in the workspace."
+title: "rlg API guide: records, formats and configuration | rlg"
+description: "A guide to rlg's API: firing a record, the levels, the 14 formats, the builder, TOML configuration, Cargo features and the workspace crates."
 keywords: "rlg api, rlg Log, rlg LogLevel, rlg LogFormat, rlg config toml, rlg cargo features"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

@@ -1,8 +1,8 @@
 ---
 name: "rlg"
 short_name: "rlg"
-title: "Contributing to rlg | rlg"
-description: "How to contribute to rlg: the development set-up, the checks every pull request passes, tests, signed commits, commit conventions and how contributions are licensed."
+title: "Contributing to rlg: set-up, checks, commits | rlg"
+description: "How to contribute to rlg: the development set-up, the checks every pull request passes, signed commits and how contributions are licensed."
 keywords: "contribute to rlg, rlg pull request, rlg contributing guide"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
