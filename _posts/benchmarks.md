@@ -2,7 +2,7 @@
 name: "rlg"
 short_name: "rlg"
 title: "Performance: what fire() costs on the calling thread | rlg"
-description: "Measured cost of rlg's fire() against tracing and log on a GitHub-hosted runner, what each contender does in the timed path, the contention figures, and how to reproduce them."
+description: "Measured cost of rlg's fire() against tracing and log on a GitHub-hosted runner, the contention figures, and how to reproduce them."
 keywords: "rlg benchmark, Rust logging performance, rlg vs tracing, fire() latency"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

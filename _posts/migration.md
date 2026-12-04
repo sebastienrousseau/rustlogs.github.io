@@ -2,7 +2,7 @@
 name: "rlg"
 short_name: "rlg"
 title: "Migrate to rlg from log, slog or tracing | rlg"
-description: "How to move a Rust program to rlg from the log facade, slog or tracing: what to change at start-up, how levels map, and when to keep tracing and bridge it instead."
+description: "How to move a Rust program to rlg from log, slog or tracing: what to change at start-up, how levels map, and when to bridge tracing."
 keywords: "rlg migration, migrate from log, migrate from tracing, migrate from slog, env_logger alternative"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

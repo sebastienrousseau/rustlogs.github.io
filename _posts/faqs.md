@@ -2,7 +2,7 @@
 name: "rlg"
 short_name: "rlg"
 title: "Frequently asked questions about rlg | rlg"
-description: "Answers about rlg: what it is, its cost against tracing, keeping log and tracing calls, where records go, crashes, Windows, spans, AI agents, API stability and the licence."
+description: "Answers about rlg: its cost against tracing, keeping log and tracing calls, where records go, spans, Windows, API stability and the licence."
 keywords: "rlg faq, rlg vs tracing, rlg windows, rlg spans, rlg crash, rlg licence"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

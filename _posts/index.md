@@ -2,7 +2,7 @@
 name: "rlg"
 short_name: "rlg"
 title: "rlg: near-lock-free structured logging for Rust"
-description: "rlg (RustLogs) is a structured logging library for Rust. fire() pushes a record into a 65,536-slot ring buffer and returns; a background thread formats it in one of 14 formats and writes it to os_log on macOS, journald on Linux or standard output."
+description: "rlg (RustLogs) is structured logging for Rust: fire() pushes a record into a ring buffer and a background thread formats and writes it."
 keywords: "rlg, RustLogs, Rust logging, structured logging, ring buffer, journald, os_log, OTLP, MCP, log redaction"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

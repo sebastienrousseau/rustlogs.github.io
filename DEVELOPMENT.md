@@ -7,9 +7,9 @@ checks CI runs, the layout and the release model.
 
 ## Toolchain
 
-- **ssg** 0.0.69 or newer on `PATH`, from its
+- **ssg**, the latest release, on `PATH`, from its
   [releases](https://github.com/sebastienrousseau/static-site-generator/releases)
-  or `cargo install ssg`. CI installs the 0.0.69 release and checks the
+  or `cargo install ssg`. CI installs the 0.0.77 release and checks the
   archive against a pinned SHA-256.
 - **Python** 3.11 or newer, standard library only, for `scripts/`.
 - **Chrome or Chromium**, for the per-page social images and
@@ -62,7 +62,7 @@ Any failure stops the build, so a passing build is a deployable one.
 | Path | Holds |
 | :--- | :--- |
 | `_posts/` | One Markdown file per page, with typed front matter |
-| `_layouts/` | Templates, styles and scripts (the Prism theme) |
+| `_layouts/` | Templates, styles and scripts, copied from `themes/rustlogs` in ssg-themes.github.io (derived from Prism) |
 | `static/` | The logo and the README screenshot |
 | `scripts/` | The build checks above |
 | `.well-known/` | `security.txt` (RFC 9116) |

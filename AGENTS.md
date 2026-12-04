@@ -53,7 +53,7 @@ make build
 It checks colour contrast, builds with `ssg` and its quality gate,
 verifies every `#fragment` and SRI hash, renders the social images and
 runs `ssg audit`: what CI runs on every pull request and before every
-deploy. CI pins ssg 0.0.69 by SHA-256.
+deploy. CI pins ssg 0.0.77 by SHA-256.
 
 ## Dependencies
 
