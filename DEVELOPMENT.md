@@ -7,9 +7,9 @@ checks CI runs, the layout and the release model.
 
 ## Toolchain
 
-- **ssg** 0.0.69 or newer on `PATH`, from its
+- **ssg**, the latest release, on `PATH`, from its
   [releases](https://github.com/sebastienrousseau/static-site-generator/releases)
-  or `cargo install ssg`. CI installs the 0.0.69 release and checks the
+  or `cargo install ssg`. CI installs the 0.0.77 release and checks the
   archive against a pinned SHA-256.
 - **Python** 3.11 or newer, standard library only, for `scripts/`.
 - **Chrome or Chromium**, for the per-page social images and
