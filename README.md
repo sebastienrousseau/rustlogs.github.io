@@ -187,7 +187,7 @@ site's [getting started page](https://rustlogs.com/getting-started/).
 
 The site summarises rlg for people deciding whether to use it. The
 reference is the rlg repository, the user manual at
-<https://doc.rustlogs.com/manual/> and the API documentation at
+<https://docs.rustlogs.com/manual/> and the API documentation at
 <https://docs.rs/rlg>; when they disagree with this site, they win.
 
 ---
@@ -230,7 +230,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-- **User manual**: <https://doc.rustlogs.com/manual/>
+- **User manual**: <https://docs.rustlogs.com/manual/>
 - **API reference**: <https://docs.rs/rlg>
 - **Developer docs**: [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - **The rlg family**: [the ecosystem table above](#the-rustlogscom-ecosystem)

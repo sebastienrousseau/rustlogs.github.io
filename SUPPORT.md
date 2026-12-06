@@ -6,7 +6,7 @@
 
 Questions about the library belong with rlg: see its
 [SUPPORT.md](https://github.com/sebastienrousseau/rlg/blob/main/SUPPORT.md),
-the [user manual](https://doc.rustlogs.com/manual/) and the
+the [user manual](https://docs.rustlogs.com/manual/) and the
 [API reference](https://docs.rs/rlg).
 
 ## The website
