@@ -37,10 +37,15 @@ latest release on crates.io.
   160, the ranges Ahrefs checks; fourteen pages were outside them.
 - The colophon, accessibility and terms pages name the site's own theme,
   built on Prism.
-- The user manual links (footer, About, Getting started, Documentation,
-  README and SUPPORT) point at docs.rustlogs.com/manual/, where rlg's
-  docs build now publishes it; doc.rustlogs.com redirects there. The
-  theme pin moves to ssg-themes 9cd5486, which carries the footer link.
+- The user manual links (footer, About, Getting started, the API
+  guide, README and SUPPORT) point at
+  docs.rustlogs.com/manual/index.html, where rlg's docs build now
+  publishes it; doc.rustlogs.com and the bare /manual/ both redirect.
+- The API guide moves from /documentation/ to /guide/. rustlogs.com
+  redirects /documentation to the API reference on docs.rustlogs.com,
+  so the page there could not be reached, and the sitemap, the header
+  panel, the footer and in-page links all pointed at a redirect. The
+  theme pin moves to ssg-themes 4edd477, which carries both changes.
 
 ### Fixed
 
