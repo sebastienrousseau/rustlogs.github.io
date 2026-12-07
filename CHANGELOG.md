@@ -54,6 +54,8 @@ latest release on crates.io.
   through GitHub's private advisory form.
 - `CODE_OF_CONDUCT.md` sends conduct reports through GitHub private
   reporting instead of a personal email address.
+- The privacy page said GitHub Pages serves the site; every request
+  also passes through Cloudflare, which now appears beside it.
 
 ## [0.0.23] - 2026-11-28
 
