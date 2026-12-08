@@ -14,7 +14,7 @@ this site's metadata and colour tokens; `header.html`, `footer.html` and
 `index.html` are written for this site from Prism's markup and classes.
 `scripts/contrast.py` and `scripts/anchor_headings.py` are adapted from the
 same repository (MIT). Since 0.0.24 `_layouts/` is a copy of
-`themes/rustlogs` in that repository, synced with `make theme-sync`.
+`themes/journal` in that repository, synced with `make theme-sync`.
 
 REUSE.toml records these files as MIT; the licence text is
 [`LICENSES/MIT.txt`](LICENSES/MIT.txt). The Prism theme's notice, kept as

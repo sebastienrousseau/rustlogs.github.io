@@ -63,7 +63,7 @@ jobs:
       - name: REUSE licensing data
         run: pipx run --spec reuse==6.3.0 reuse lint
 
-  # The layouts come from themes/rustlogs in ssg-themes.github.io. Check
+  # The layouts come from themes/journal in ssg-themes.github.io. Check
   # the theme out at a pinned commit and fail when the committed _layouts/
   # differ from it, so a layout change made here without the theme change
   # (or the reverse) is caught in review. Bump THEME_SHA in the same pull
@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      THEME_SHA: "58f1b2803cbcf10f99f53143411b822a0e19b30b"
+      THEME_SHA: "7f0fc1d893c90505cf94d00d1262811616cf3993"
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -90,8 +90,8 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/rustlogs
+          make theme-sync THEME_DIR=.theme/themes/journal
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/rustlogs at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/journal at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi

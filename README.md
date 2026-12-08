@@ -11,7 +11,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 <h1 align="center">rustlogs.com</h1>
 
 <p align="center">
-  The website for rlg (RustLogs), a structured logging library for Rust, released in lockstep with it and built with Static Site Generator and its rustlogs theme.
+  The website for rlg (RustLogs), a structured logging library for Rust, released in lockstep with it and built with Static Site Generator and the Journal theme.
 </p>
 
 <p align="center">
@@ -122,7 +122,7 @@ of every fact here.
 | [rlg-test](https://crates.io/crates/rlg-test) | Capturing and asserting on records in tests | Testing log output |
 | [rlg-wasm](https://crates.io/crates/rlg-wasm) | WebAssembly bindings | Logging from browsers and edge runtimes |
 | [rlg-ebpf](https://crates.io/crates/rlg-ebpf) | Process enrichment; the eBPF enricher is a scaffold | Adding host context to records |
-| rustlogs theme | The layouts, kept in `themes/rustlogs` in ssg-themes.github.io (MIT, see [`THIRD-PARTY.md`](THIRD-PARTY.md)); derived from Prism and recoloured from the rlg logo | Restyling the site |
+| Journal theme | The layouts, kept in `themes/journal` in ssg-themes.github.io (MIT, see [`THIRD-PARTY.md`](THIRD-PARTY.md)); derived from Prism and recoloured from the rlg logo | Restyling the site |
 | Static Site Generator | Builds and audits the site | Building locally and in CI |
 
 ---
@@ -208,10 +208,10 @@ from `feat/**` branches, `rustlogs` on rustlogs.com from `main`. [`DEVELOPMENT.m
 layout and the release model; [`CONTRIBUTING.md`](CONTRIBUTING.md) and
 [`AGENTS.md`](AGENTS.md) give the rules for a change.
 
-`_layouts/` is a copy of `themes/rustlogs` in
+`_layouts/` is a copy of `themes/journal` in
 [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
 Change a layout there first, then run `make theme-sync
-THEME_DIR=<checkout>/themes/rustlogs` here and bump `THEME_SHA` in
+THEME_DIR=<checkout>/themes/journal` here and bump `THEME_SHA` in
 `.github/workflows/quality-gate.yml` in the same pull request; CI fails
 when the two differ.
 

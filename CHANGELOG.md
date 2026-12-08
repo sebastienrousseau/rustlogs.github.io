@@ -37,6 +37,10 @@ latest release on crates.io.
 
 ### Changed
 
+- The layouts come from the renamed, brand-free `journal` theme
+  (formerly `rustlogs`) in ssg-themes.github.io. The product copy the
+  old layouts printed now lives in each page's front matter, so the
+  pages render as before.
 - The build writes `public/` (was `docs/`), so `docs/` can hold the
   runbook. The logo and favicon come from cloudcdn.pro, and
   `ai-plugin.json` and `mcp.json` are no longer published (they named an
