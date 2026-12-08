@@ -5,7 +5,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/rustlogs.github.io/main/static/logo.svg" alt="rlg logo" width="128" />
+  <img src="https://cloudcdn.pro/rlg/v1/logos/rlg.svg" alt="rlg logo" width="128" />
 </p>
 
 <h1 align="center">rustlogs.com</h1>
@@ -15,7 +15,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/rustlogs.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/rustlogs.github.io/pages.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/rustlogs.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/rustlogs.github.io/deploy-cloudflare.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://rustlogs.com/"><img src="https://img.shields.io/website?url=https%3A%2F%2Frustlogs.com&style=for-the-badge&labelColor=555555&label=rustlogs.com" alt="Website" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/rustlogs.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/rustlogs.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.0.23-e6602e.svg?style=for-the-badge" alt="Version 0.0.23" height="28" /></a>
@@ -90,7 +90,7 @@ or with `cargo install ssg`.
 ## Quick Start
 
 ```bash
-make build   # build into docs/ and run every check
+make build   # build into public/ and run every check
 make serve   # build, then serve on http://127.0.0.1:8000
 ```
 
@@ -131,10 +131,10 @@ of every fact here.
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Build | ssg compiles `_posts/` with `_layouts/` into `docs/` | Stable |
+| Build | ssg compiles `_posts/` with `_layouts/` into `public/` | Stable |
 | Colour | `scripts/contrast.py` holds every text pair to 7:1 and every UI pair to 3:1, in light and both dark blocks, including any rule that sets both `color` and `background` | Enforced in CI |
 | Checks | ssg quality gate (10/10 required), heading anchors, cross-page `#fragment` links, SRI hashes, `ssg audit` | Enforced in CI |
-| Deploy | GitHub Actions builds and deploys to GitHub Pages; nothing built is committed | Stable |
+| Deploy | GitHub Actions builds and deploys to Cloudflare Workers static assets (`wrangler.jsonc`): a preview on workers.dev from `feat/**`, rustlogs.com from `main`; nothing built is committed | Stable |
 | Search | ssg's search widget in the header slot | Stable |
 | Structured data | WebSite, SoftwareApplication, Person, WebPage, FAQPage | Stable |
 | Social images | One 1200x630 Open Graph image per page, rendered at build time by `scripts/og_images.py` | Enforced in CI |
@@ -202,8 +202,9 @@ make clean       # remove build output
 ```
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull request.
-`.github/workflows/pages.yml` runs it on `main` and deploys `docs/` to
-GitHub Pages. [`DEVELOPMENT.md`](DEVELOPMENT.md) describes each check, the
+`.github/workflows/deploy-cloudflare.yml` runs it on every push and
+deploys `public/` to Cloudflare Workers: `rustlogs-preview` on workers.dev
+from `feat/**` branches, `rustlogs` on rustlogs.com from `main`. [`DEVELOPMENT.md`](DEVELOPMENT.md) describes each check, the
 layout and the release model; [`CONTRIBUTING.md`](CONTRIBUTING.md) and
 [`AGENTS.md`](AGENTS.md) give the rules for a change.
 

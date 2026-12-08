@@ -2,7 +2,7 @@
 name: "rlg"
 short_name: "rlg"
 title: "Privacy: what rustlogs.com collects | rlg"
-description: "What happens to your data on rustlogs.com: hosting on GitHub Pages behind Cloudflare, the contact form, and your theme choice."
+description: "What happens to your data on rustlogs.com: hosting on Cloudflare Workers, the contact form, and the theme choice kept in your browser."
 keywords: "rlg privacy, rustlogs.com privacy policy"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -23,10 +23,9 @@ analytics.
 
 ## Who hosts it?
 
-Every request passes through Cloudflare, which serves the site from GitHub
-Pages. Both process the technical data any web request carries, such as your
-IP address, under their own privacy policies. Neither sets a cookie on this
-site.
+Cloudflare serves the site (Workers static assets). It processes the
+technical data any web request carries, such as your IP address, under its
+own privacy policy, and sets no cookie on this site.
 
 ## What happens to a message I send?
 

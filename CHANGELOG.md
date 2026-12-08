@@ -14,6 +14,16 @@ latest release on crates.io.
 
 ### Added
 
+- rustlogs.com is served by Cloudflare Workers static assets
+  (`wrangler.jsonc`, `.github/workflows/deploy-cloudflare.yml`): a
+  wrangler dry run on pull requests, the `rustlogs-preview` Worker on
+  workers.dev from `feat/**` pushes, the `rustlogs` Worker on
+  `rustlogs.com/*` from `main`. A missing page answers 404 with the
+  site's own page, and `worker/notFound.js` makes `/404` answer 404 too.
+- `scripts/prune-output.py` drops what the host must not serve: nested
+  sitemap and feed copies, the news sitemap, CNAME, ssg's build caches,
+  `/logo.svg` and `/404/` (404.html is noindex).
+- `mise.toml` pins ssg 0.0.77 for local builds, as CI does.
 - `scripts/check-seo.py` runs in `make build` and fails on the URL
   defects Ahrefs Site Audit reports: internal links to `index.html` or
   `.html`, sitemap entries that are not a page's canonical URL, hreflang
@@ -25,6 +35,11 @@ latest release on crates.io.
 
 ### Changed
 
+- The build writes `public/` (was `docs/`), so `docs/` can hold the
+  runbook. The logo and favicon come from cloudcdn.pro, and
+  `ai-plugin.json` and `mcp.json` are no longer published (they named an
+  OpenAPI file, an MCP endpoint and a mailbox the site does not have).
+- The privacy and colophon pages say Cloudflare Workers serves the site.
 - The layouts now come from the `rustlogs` site theme in
   ssg-themes.github.io. With them the site takes the gallery's 44px
   round mode control, masthead links at least 44px wide (WCAG 2.5.5), a
@@ -49,6 +64,12 @@ latest release on crates.io.
 
 ### Fixed
 
+- The root `/security.txt` was empty; it is now the same file as
+  `/.well-known/security.txt`, whose `Expires` moves inside one year.
+- `post-build.py` added `dateModified` again on every run; it now runs
+  idempotently.
+- Three descriptions (404, accessibility, changelog) were under 110
+  characters.
 - `SECURITY.md` and the security page sent reporters to "the email
   address in the library's security policy"; reports now go only
   through GitHub's private advisory form.

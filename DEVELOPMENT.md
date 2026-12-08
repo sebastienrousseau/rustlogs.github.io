@@ -20,8 +20,8 @@ checks CI runs, the layout and the release model.
 ## Make targets
 
 ```bash
-make build       # build into docs/ and run every check
-make serve       # build, then serve docs/ on http://127.0.0.1:8000
+make build       # build into public/ and run every check
+make serve       # build, then serve public/ on http://127.0.0.1:8000
 make screenshot  # render static/images/screenshot.png from the build
 make clean       # remove build output
 ```
@@ -37,8 +37,14 @@ make clean       # remove build output
 4. `scripts/post-build.py`: the sitemap, `dateModified` from git and the
    SRI hash of every local script and stylesheet.
 5. `scripts/og_images.py`: one 1200x630 Open Graph image per page.
-6. `ssg audit --skip-network`: WCAG, JSON-LD, CSP and SRI, HTML, links,
+6. `scripts/prune-output.py`: drops what the host must not serve
+   (nested sitemap and feed copies, the news sitemap, CNAME, ssg's build
+   caches, `/logo.svg`, `/404/`); idempotent.
+7. `ssg audit --skip-network`: WCAG, JSON-LD, CSP and SRI, HTML, links,
    metadata, feeds, images and AI discovery files.
+8. `scripts/check-seo.py`: the URL defects Ahrefs reports (links to
+   `index.html`, non-canonical sitemap entries, hreflang and `og:url`
+   mismatches, development hosts).
 
 Any failure stops the build, so a passing build is a deployable one.
 
@@ -53,8 +59,11 @@ Any failure stops the build, so a passing build is a deployable one.
 - `.pre-commit-config.yaml` runs the same Markdown and spelling checks,
   plus whitespace, YAML/TOML and gitleaks, locally:
   `pre-commit run --all-files`.
-- `.github/workflows/pages.yml` runs it on `main` and deploys `docs/` to
-  GitHub Pages.
+- `.github/workflows/deploy-cloudflare.yml` deploys `public/` to
+  Cloudflare Workers static assets (`wrangler.jsonc`, `worker/`): a
+  wrangler dry run on pull requests, the `rustlogs-preview` Worker on
+  workers.dev from `feat/**` pushes, the `rustlogs` Worker on
+  `rustlogs.com/*` from `main`. `mise.toml` pins the same ssg locally.
 - `.github/dependabot.yml` keeps the SHA-pinned actions current.
 
 ## Layout
@@ -66,7 +75,8 @@ Any failure stops the build, so a passing build is a deployable one.
 | `static/` | The logo and the README screenshot |
 | `scripts/` | The build checks above |
 | `.well-known/` | `security.txt` (RFC 9116) |
-| `docs/` | Build output, gitignored |
+| `public/` | Build output, gitignored |
+| `docs/` | `WEBSITE-RUNBOOK.md`, the site's copy of the website standard's runbook |
 
 ## Release model
 
