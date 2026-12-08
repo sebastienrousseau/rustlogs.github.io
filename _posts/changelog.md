@@ -2,7 +2,7 @@
 name: "rlg"
 short_name: "rlg"
 title: "Changelog: rlg releases up to 0.0.23 | rlg"
-description: "What changed in rlg's recent releases, from the smaller dependency tree in 0.0.13 to a no_std core in 0.0.23."
+description: "What changed in rlg's recent releases, release by release, from the smaller dependency tree in 0.0.13 to the no_std core in 0.0.23."
 keywords: "rlg changelog, rlg releases, rlg 0.0.23, rlg 0.0.22, rlg 0.0.21, rlg 0.0.20, rlg 0.0.19"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

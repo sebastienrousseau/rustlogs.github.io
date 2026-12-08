@@ -2,7 +2,7 @@
 name: "rlg"
 short_name: "rlg"
 title: "Accessibility statement for rustlogs.com | rlg"
-description: "How rustlogs.com is built to be accessible, how it is checked on every build, and how to report a barrier."
+description: "How rustlogs.com is built to be accessible (contrast, keyboard, headings), how it is checked on every build, and how to report a barrier."
 keywords: "rlg accessibility, accessibility statement"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
