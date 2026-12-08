@@ -64,6 +64,12 @@ latest release on crates.io.
   panel, the footer and in-page links all pointed at a redirect. The
   theme pin moves to ssg-themes 4edd477, which carries both changes.
 
+### Removed
+
+- `.github/workflows/pages.yml`: `main` deploys only the `rustlogs`
+  Worker. The last Pages deployment serves until rustlogs.com is
+  verified on the Worker; the Pages site is then deleted.
+
 ### Fixed
 
 - The root `/security.txt` was empty; it is now the same file as
