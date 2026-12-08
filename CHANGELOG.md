@@ -24,6 +24,8 @@ latest release on crates.io.
   sitemap and feed copies, the news sitemap, CNAME, ssg's build caches,
   `/logo.svg` and `/404/` (404.html is noindex).
 - `mise.toml` pins ssg 0.0.77 for local builds, as CI does.
+- `docs/WEBSITE-RUNBOOK.md`: the website standard's runbook, filled in
+  for rustlogs.com with the evidence read on 2026-12-08.
 - `scripts/check-seo.py` runs in `make build` and fails on the URL
   defects Ahrefs Site Audit reports: internal links to `index.html` or
   `.html`, sitemap entries that are not a page's canonical URL, hreflang
