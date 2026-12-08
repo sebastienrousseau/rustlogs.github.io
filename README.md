@@ -5,17 +5,17 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/rustlogs.github.io/main/static/logo.svg" alt="rlg logo" width="128" />
+  <img src="https://cloudcdn.pro/rlg/v1/logos/rlg.svg" alt="rlg logo" width="128" />
 </p>
 
 <h1 align="center">rustlogs.com</h1>
 
 <p align="center">
-  The website for rlg (RustLogs), a structured logging library for Rust, released in lockstep with it and built with Static Site Generator and the Prism theme.
+  The website for rlg (RustLogs), a structured logging library for Rust, released in lockstep with it and built with Static Site Generator and the Journal theme.
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/rustlogs.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/rustlogs.github.io/pages.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/rustlogs.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/rustlogs.github.io/deploy-cloudflare.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://rustlogs.com/"><img src="https://img.shields.io/website?url=https%3A%2F%2Frustlogs.com&style=for-the-badge&labelColor=555555&label=rustlogs.com" alt="Website" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/rustlogs.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/rustlogs.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.0.23-e6602e.svg?style=for-the-badge" alt="Version 0.0.23" height="28" /></a>
@@ -69,7 +69,7 @@ git clone https://github.com/sebastienrousseau/rustlogs.github.io.git
 cd rustlogs.github.io
 ```
 
-Install `ssg` 0.0.69 or newer from its
+Install the latest `ssg` release from its
 [releases](https://github.com/sebastienrousseau/static-site-generator/releases)
 or with `cargo install ssg`.
 
@@ -77,7 +77,8 @@ or with `cargo install ssg`.
 
 ## Requirements
 
-- **ssg** 0.0.69 or newer on `PATH` (CI pins the 0.0.69 release by SHA-256).
+- **ssg**, the latest release, on `PATH` (CI pins 0.0.77 by SHA-256 and moves
+  with each new release, `~/Code/AGENTS.md` §1.9).
 - **Python** 3.11 or newer, for the build scripts.
 - **Chrome or Chromium**, for the per-page social images in `make build`
   and for `make screenshot`. Set `CHROME` to choose the binary. On macOS
@@ -89,7 +90,7 @@ or with `cargo install ssg`.
 ## Quick Start
 
 ```bash
-make build   # build into docs/ and run every check
+make build   # build into public/ and run every check
 make serve   # build, then serve on http://127.0.0.1:8000
 ```
 
@@ -121,7 +122,7 @@ of every fact here.
 | [rlg-test](https://crates.io/crates/rlg-test) | Capturing and asserting on records in tests | Testing log output |
 | [rlg-wasm](https://crates.io/crates/rlg-wasm) | WebAssembly bindings | Logging from browsers and edge runtimes |
 | [rlg-ebpf](https://crates.io/crates/rlg-ebpf) | Process enrichment; the eBPF enricher is a scaffold | Adding host context to records |
-| Prism theme | The design, from ssg-themes.github.io (MIT, see [`THIRD-PARTY.md`](THIRD-PARTY.md)), recoloured from the rlg logo | Restyling the site |
+| Journal theme | The layouts, kept in `themes/journal` in ssg-themes.github.io (MIT, see [`THIRD-PARTY.md`](THIRD-PARTY.md)); derived from Prism and recoloured from the rlg logo | Restyling the site |
 | Static Site Generator | Builds and audits the site | Building locally and in CI |
 
 ---
@@ -130,10 +131,10 @@ of every fact here.
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Build | ssg compiles `_posts/` with `_layouts/` into `docs/` | Stable |
+| Build | ssg compiles `_posts/` with `_layouts/` into `public/` | Stable |
 | Colour | `scripts/contrast.py` holds every text pair to 7:1 and every UI pair to 3:1, in light and both dark blocks, including any rule that sets both `color` and `background` | Enforced in CI |
 | Checks | ssg quality gate (10/10 required), heading anchors, cross-page `#fragment` links, SRI hashes, `ssg audit` | Enforced in CI |
-| Deploy | GitHub Actions builds and deploys to GitHub Pages; nothing built is committed | Stable |
+| Deploy | GitHub Actions builds and deploys to Cloudflare Workers static assets (`wrangler.jsonc`): a preview on workers.dev from `feat/**`, rustlogs.com from `main`; nothing built is committed | Stable |
 | Search | ssg's search widget in the header slot | Stable |
 | Structured data | WebSite, SoftwareApplication, Person, WebPage, FAQPage | Stable |
 | Social images | One 1200x630 Open Graph image per page, rendered at build time by `scripts/og_images.py` | Enforced in CI |
@@ -186,7 +187,7 @@ site's [getting started page](https://rustlogs.com/getting-started/).
 
 The site summarises rlg for people deciding whether to use it. The
 reference is the rlg repository, the user manual at
-<https://doc.rustlogs.com/manual/> and the API documentation at
+<https://docs.rustlogs.com/manual/index.html> and the API documentation at
 <https://docs.rs/rlg>; when they disagree with this site, they win.
 
 ---
@@ -194,17 +195,25 @@ reference is the rlg repository, the user manual at
 ## Development
 
 ```bash
-make build       # contrast, ssg build, anchors, post-build checks, og images, ssg audit
+make build       # contrast, ssg build, anchors, post-build checks, og images, URL checks, ssg audit
 make serve       # build and serve locally
 make screenshot  # render static/images/screenshot.png from the build
 make clean       # remove build output
 ```
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull request.
-`.github/workflows/pages.yml` runs it on `main` and deploys `docs/` to
-GitHub Pages. [`DEVELOPMENT.md`](DEVELOPMENT.md) describes each check, the
+`.github/workflows/deploy-cloudflare.yml` runs it on every push and
+deploys `public/` to Cloudflare Workers: `rustlogs-preview` on workers.dev
+from `feat/**` branches, `rustlogs` on rustlogs.com from `main`. [`DEVELOPMENT.md`](DEVELOPMENT.md) describes each check, the
 layout and the release model; [`CONTRIBUTING.md`](CONTRIBUTING.md) and
 [`AGENTS.md`](AGENTS.md) give the rules for a change.
+
+`_layouts/` is a copy of `themes/journal` in
+[ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+Change a layout there first, then run `make theme-sync
+THEME_DIR=<checkout>/themes/journal` here and bump `THEME_SHA` in
+`.github/workflows/quality-gate.yml` in the same pull request; CI fails
+when the two differ.
 
 ---
 
@@ -222,7 +231,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-- **User manual**: <https://doc.rustlogs.com/manual/>
+- **User manual**: <https://docs.rustlogs.com/manual/index.html>
 - **API reference**: <https://docs.rs/rlg>
 - **Developer docs**: [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - **The rlg family**: [the ecosystem table above](#the-rustlogscom-ecosystem)
@@ -252,7 +261,7 @@ change in what the pages say about rlg is recorded in
 ## License
 
 The site's source is available under [Apache-2.0](LICENSE-APACHE) or
-[MIT](LICENSE-MIT), at your option. The Prism theme files in `_layouts/` are
-MIT-licensed; see [`THIRD-PARTY.md`](THIRD-PARTY.md). rlg itself is also
+[MIT](LICENSE-MIT), at your option. The theme files in `_layouts/`, derived from
+Prism, are MIT-licensed; see [`THIRD-PARTY.md`](THIRD-PARTY.md). rlg itself is also
 Apache-2.0 OR MIT. The logo in `static/logo.svg` is rlg's, from
 `cloudcdn.pro/rlg/v1/logos/rlg.svg`.

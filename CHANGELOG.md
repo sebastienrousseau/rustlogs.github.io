@@ -7,6 +7,89 @@ All notable changes to rustlogs.com are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The site's version follows rlg's, in lockstep, from 0.0.22.
 
+## [0.0.24] - Unreleased
+
+rlg 0.0.24 is not published yet; the pages describe rlg 0.0.23, the
+latest release on crates.io.
+
+### Added
+
+- rustlogs.com is served by Cloudflare Workers static assets
+  (`wrangler.jsonc`, `.github/workflows/deploy-cloudflare.yml`): a
+  wrangler dry run on pull requests, the `rustlogs-preview` Worker on
+  workers.dev from `feat/**` pushes, the `rustlogs` Worker on
+  `rustlogs.com/*` from `main`. A missing page answers 404 with the
+  site's own page, and `worker/notFound.js` makes `/404` answer 404 too.
+- `scripts/prune-output.py` drops what the host must not serve: nested
+  sitemap and feed copies, the news sitemap, CNAME, ssg's build caches,
+  `/logo.svg` and `/404/` (404.html is noindex).
+- `mise.toml` pins ssg 0.0.77 for local builds, as CI does.
+- `docs/WEBSITE-RUNBOOK.md`: the website standard's runbook, filled in
+  for rustlogs.com with the evidence read on 2026-12-08.
+- `scripts/check-seo.py` runs in `make build` and fails on the URL
+  defects Ahrefs Site Audit reports: internal links to `index.html` or
+  `.html`, sitemap entries that are not a page's canonical URL, hreflang
+  and `og:url` values that differ from the canonical, and published URLs
+  on a development host.
+- `make theme-sync`, and a "Layouts match the theme" job in the quality
+  gate that fails when `_layouts/` differs from `themes/rustlogs` in
+  ssg-themes.github.io at the pinned commit.
+
+### Changed
+
+- The layouts come from the renamed, brand-free `journal` theme
+  (formerly `rustlogs`) in ssg-themes.github.io. The product copy the
+  old layouts printed now lives in each page's front matter, so the
+  pages render as before.
+- The build writes `public/` (was `docs/`), so `docs/` can hold the
+  runbook. The logo and favicon come from cloudcdn.pro, and
+  `ai-plugin.json` and `mcp.json` are no longer published (they named an
+  OpenAPI file, an MCP endpoint and a mailbox the site does not have).
+- The privacy and colophon pages say Cloudflare Workers serves the site.
+- The layouts now come from the `rustlogs` site theme in
+  ssg-themes.github.io. With them the site takes the gallery's 44px
+  round mode control, masthead links at least 44px wide (WCAG 2.5.5), a
+  Display P3 block for the accent and focus colours, and a code comment
+  colour that follows the mode toggle (the generator's drops to about
+  2:1 when the toggle disagrees with the system scheme).
+- Built with ssg 0.0.77 (was 0.0.69), the latest release, in both
+  workflows; README, DEVELOPMENT.md and AGENTS.md name the new pin.
+- Every page title is 30 to 60 characters and every description 70 to
+  160, the ranges Ahrefs checks; fourteen pages were outside them.
+- The colophon, accessibility and terms pages name the site's own theme,
+  built on Prism.
+- The user manual links (footer, About, Getting started, the API
+  guide, README and SUPPORT) point at
+  docs.rustlogs.com/manual/index.html, where rlg's docs build now
+  publishes it; doc.rustlogs.com and the bare /manual/ both redirect.
+- The API guide moves from /documentation/ to /guide/. rustlogs.com
+  redirects /documentation to the API reference on docs.rustlogs.com,
+  so the page there could not be reached, and the sitemap, the header
+  panel, the footer and in-page links all pointed at a redirect. The
+  theme pin moves to ssg-themes 4edd477, which carries both changes.
+
+### Removed
+
+- `.github/workflows/pages.yml`: `main` deploys only the `rustlogs`
+  Worker. The last Pages deployment serves until rustlogs.com is
+  verified on the Worker; the Pages site is then deleted.
+
+### Fixed
+
+- The root `/security.txt` was empty; it is now the same file as
+  `/.well-known/security.txt`, whose `Expires` moves inside one year.
+- `post-build.py` added `dateModified` again on every run; it now runs
+  idempotently.
+- Three descriptions (404, accessibility, changelog) were under 110
+  characters.
+- `SECURITY.md` and the security page sent reporters to "the email
+  address in the library's security policy"; reports now go only
+  through GitHub's private advisory form.
+- `CODE_OF_CONDUCT.md` sends conduct reports through GitHub private
+  reporting instead of a personal email address.
+- The privacy page said GitHub Pages serves the site; every request
+  also passes through Cloudflare, which now appears beside it.
+
 ## [0.0.23] - 2026-11-28
 
 In lockstep with rlg 0.0.23.
@@ -82,5 +165,6 @@ In lockstep with rlg 0.0.22.
 - Google Analytics, reCAPTCHA and the third-party scripts the old pages
   loaded; the site sets no cookies.
 
-[0.0.23]: https://github.com/sebastienrousseau/rustlogs.github.io/compare/v0.0.22...HEAD
+[0.0.24]: https://github.com/sebastienrousseau/rustlogs.github.io/compare/v0.0.23...feat/v0.0.24
+[0.0.23]: https://github.com/sebastienrousseau/rustlogs.github.io/compare/v0.0.22...v0.0.23
 [0.0.22]: https://github.com/sebastienrousseau/rustlogs.github.io/releases/tag/v0.0.22
