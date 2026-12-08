@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 """Check built HTML for the URL defects Ahrefs Site Audit reports.
 
 Usage: python3 scripts/check-seo.py [site_dir] [base_url]
