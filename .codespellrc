@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
-# codespell configuration (CI and pre-commit). docs/ is build output;
+# codespell configuration (CI and pre-commit). public/ is build output;
 # the key file, images and minified theme CSS are not prose.
 [codespell]
-skip = ./.git,./docs,./public,./_build,./KEYS.asc,*.png,*.svg,*.min.css
+skip = ./.git,./public,./_build,./KEYS.asc,*.png,*.svg,*.min.css
 check-hidden = true
