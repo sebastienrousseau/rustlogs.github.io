@@ -11,8 +11,9 @@ is more specific, it wins.
 The source of <https://rustlogs.com/>, the website of
 [rlg](https://github.com/sebastienrousseau/rlg) (RustLogs), a
 near-lock-free structured logging library for Rust. Static Site
-Generator (`ssg`) builds `_posts/` with `_layouts/` into `docs/`;
-`scripts/` checks the result; GitHub Actions deploys it to GitHub Pages.
+Generator (`ssg`) builds `_posts/` with `_layouts/` into `public/`;
+`scripts/` checks the result; GitHub Actions deploys it to Cloudflare
+Workers static assets (`wrangler.jsonc`).
 Nothing built is committed.
 
 The core value is accuracy: every fact about rlg on the site is true of
@@ -53,7 +54,7 @@ make build
 It checks colour contrast, builds with `ssg` and its quality gate,
 verifies every `#fragment` and SRI hash, renders the social images and
 runs `ssg audit`: what CI runs on every pull request and before every
-deploy. CI pins ssg 0.0.69 by SHA-256.
+deploy. CI pins ssg 0.0.77 by SHA-256.
 
 ## Dependencies
 
@@ -77,9 +78,21 @@ Approved 2026-11-28, for docs lint, supply-chain scoring and local hooks
 | `actions/upload-artifact` | v7.0.2, at rlg's SHA | `scorecard.yml` | Keeps the Scorecard results |
 | `github/codeql-action/upload-sarif` | v4.39.5, at rlg's SHA | `scorecard.yml` | Publishes Scorecard results to code scanning |
 
+Required 2026-12-08 by the maintainer's website standard
+(`WEBSITE-STANDARD.md` section 1: every site on Cloudflare Workers static
+assets, deployed by GitHub Actions with `wrangler` pinned to an exact
+version; the same pins as the portfolio's other sites). Deploy only, not
+used by `make build`:
+
+| Dependency | Pinned | Used in | Purpose |
+| :--- | :--- | :--- | :--- |
+| `wrangler` | 4.168.0 (`npx`, action input) | `deploy-cloudflare.yml` | Dry run and deploy of the Workers |
+| `cloudflare/wrangler-action` | v4.1.3 `953926a2` | `deploy-cloudflare.yml` | Runs wrangler with the deploy token |
+
 ## Leave alone
 
-- `docs/` is build output and is gitignored; never edit or commit it.
+- `public/` is build output and is gitignored; never edit or commit it.
+  `docs/` holds only `WEBSITE-RUNBOOK.md`.
 - `LICENSES/` holds only SPDX licence texts (`reuse lint`). The Prism
   theme files in `_layouts/` keep their MIT notice; see `THIRD-PARTY.md`.
 - `LICENSE-*`, `KEYS.asc` (a copy of rlg's) and signing configuration

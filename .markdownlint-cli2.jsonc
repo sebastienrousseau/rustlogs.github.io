@@ -22,5 +22,5 @@
     "MD036": false
   },
   "globs": ["**/*.md"],
-  "ignores": [".git/**", "docs/**", "public/**", "_build/**", "**/node_modules/**"]
+  "ignores": [".git/**", "public/**", "_build/**", "**/node_modules/**"]
 }
