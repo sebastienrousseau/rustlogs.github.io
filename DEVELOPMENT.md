@@ -61,8 +61,8 @@ Any failure stops the build, so a passing build is a deployable one.
   `pre-commit run --all-files`.
 - `.github/workflows/deploy-cloudflare.yml` deploys `public/` to
   Cloudflare Workers static assets (`wrangler.jsonc`, `worker/`): a
-  wrangler dry run on pull requests, the `rustlogs-preview` Worker on
-  workers.dev from `feat/**` pushes, the `rustlogs` Worker on
+  wrangler dry run on pull requests, the `rustlogs-site-preview` Worker on
+  workers.dev from `feat/**` pushes, the `rustlogs-site` Worker on
   `rustlogs.com/*` from `main`. `mise.toml` pins the same ssg locally.
 - `.github/dependabot.yml` keeps the SHA-pinned actions current.
 

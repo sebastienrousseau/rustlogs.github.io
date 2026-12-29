@@ -20,6 +20,9 @@ Cloudflare API stay unticked with "Pending: owner zone script"
 
 ## 1. Hosting and deploy
 
+- [x] Workers named by product and type
+  (2026-12-29: `rustlogs` is now `rustlogs-site` and `rustlogs-preview` is now
+  `rustlogs-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route rustlogs.com/*
   (`wrangler.jsonc`; `wrangler@4.168.0 deploy --dry-run` passes for
   `--env=""` and `--env=production`, 85 files read from `public/`).

@@ -37,6 +37,9 @@ latest release on crates.io.
 
 ### Changed
 
+- The Cloudflare Workers say what they are: `rustlogs` is now `rustlogs-site` and
+  `rustlogs-preview` is now `rustlogs-site-preview`. The route and the site are
+  unchanged.
 - The layouts come from the renamed, brand-free `journal` theme
   (formerly `rustlogs`) in ssg-themes.github.io. The product copy the
   old layouts printed now lives in each page's front matter, so the

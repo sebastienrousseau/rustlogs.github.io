@@ -203,8 +203,8 @@ make clean       # remove build output
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull request.
 `.github/workflows/deploy-cloudflare.yml` runs it on every push and
-deploys `public/` to Cloudflare Workers: `rustlogs-preview` on workers.dev
-from `feat/**` branches, `rustlogs` on rustlogs.com from `main`. [`DEVELOPMENT.md`](DEVELOPMENT.md) describes each check, the
+deploys `public/` to Cloudflare Workers: `rustlogs-site-preview` on workers.dev
+from `feat/**` branches, `rustlogs-site` on rustlogs.com from `main`. [`DEVELOPMENT.md`](DEVELOPMENT.md) describes each check, the
 layout and the release model; [`CONTRIBUTING.md`](CONTRIBUTING.md) and
 [`AGENTS.md`](AGENTS.md) give the rules for a change.
 
